@@ -1,0 +1,978 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Философия. Зачёт</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Montserrat:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: белая страница-билетница. Шапка-панель в красно-чёрном градиенте, липкая панель поиска, 40 раскрывающихся билетов.
+   Палитра: Deep Red, Strong Red, White, Black и градиент Crimson Noir. */
+:root {
+  --bg: #FBFBFB;
+  --black: #000000;
+  --noir: #02060E;
+  --deep: #990100;
+  --strong: #B90504;
+  --crimson: #C50337;
+  --ink: #1B0C10;
+  --muted: #5F4A52;
+  --faint: #826D75;
+  --tint: #FFF1F3;
+  --line: rgba(153, 1, 0, 0.26);
+  --font-display: "Cormorant Garamond", "Times New Roman", serif;
+  --font-body: "Montserrat", "Segoe UI", Arial, sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+html, body { overflow-x: clip; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 0 64px;
+}
+body::before {
+  content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px);
+  background: var(--bg); z-index: 30;
+}
+.wrap { max-width: 880px; margin: 0 auto; min-width: 0; }
+
+/* hero */
+.hero {
+  margin-top: 16px; padding: 44px 26px 30px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px;
+  border-radius: 28px; color: #FBFBFB;
+  background:
+    radial-gradient(520px 380px at 100% 0%, rgba(197, 3, 55, 0.95), transparent 70%),
+    linear-gradient(135deg, var(--noir) 0%, #5a0210 45%, var(--deep) 100%);
+}
+.hero > * { min-width: 0; }
+.eyebrow { font-size: 12px; letter-spacing: 0.22em; text-transform: uppercase; color: rgba(251, 251, 251, 0.78); font-weight: 600; }
+h1 {
+  font-family: var(--font-display); font-weight: 600; margin: 0;
+  font-size: clamp(30px, 10.5vw, 112px); line-height: 0.95; letter-spacing: 0; text-transform: uppercase; overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+h1 span { display: block; font-size: 0.34em; letter-spacing: 0.14em; margin-top: 14px; color: rgba(251, 251, 251, 0.78); font-weight: 500; }
+.progress-row { display: grid; gap: 10px; max-width: 520px; }
+.progress-text { display: flex; justify-content: space-between; gap: 12px; font-weight: 600; font-size: 13px; letter-spacing: 0.04em; font-variant-numeric: tabular-nums; }
+.bar { height: 8px; border-radius: 99px; background: rgba(251, 251, 251, 0.22); overflow: hidden; }
+.bar > i { display: block; height: 100%; width: 0; border-radius: 99px; background: #FBFBFB; transition: width .4s ease; }
+.note { max-width: 62ch; color: rgba(251, 251, 251, 0.86); font-size: 13px; line-height: 1.65; margin: 0; padding-left: 14px; border-left: 2px solid var(--crimson); }
+
+/* toolbar */
+.toolbar {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; margin-top: 14px;
+  margin-inline: calc(-1 * max(16px, env(safe-area-inset-left, 0px)));
+  padding: 12px max(16px, env(safe-area-inset-left, 0px));
+  background: rgba(251, 251, 251, 0.94); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+.toolbar-in { max-width: 880px; margin: 0 auto; display: grid; gap: 10px; }
+.search {
+  width: 100%; padding: 12px 16px; border-radius: 14px; border: 1px solid var(--line);
+  background: #FFFFFF; color: var(--ink); font: inherit;
+}
+.search::placeholder { color: var(--faint); }
+.search:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid var(--crimson); outline-offset: 2px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+button { font: inherit; cursor: pointer; }
+.chip {
+  padding: 7px 14px; border-radius: 99px; border: 1px solid var(--line); background: #FFFFFF; color: var(--muted);
+  font-size: 12.5px; font-weight: 600; letter-spacing: 0.03em;
+}
+.chip:hover { border-color: var(--crimson); color: var(--deep); }
+.chip[aria-pressed="true"] { background: var(--crimson); border-color: var(--crimson); color: #FBFBFB; }
+.chip.ghost { margin-left: auto; }
+@media (max-width: 560px) { .chip.ghost { margin-left: 0; } }
+
+/* list */
+.count { margin: 22px 0 14px; color: var(--faint); font-size: 12.5px; letter-spacing: 0.05em; }
+.list { display: grid; gap: 12px; }
+.card {
+  border: 1px solid var(--line); border-radius: 20px; min-width: 0; background: #FFFFFF;
+  scroll-margin-top: 150px;
+}
+.card[open] { border-color: var(--crimson); background: linear-gradient(160deg, var(--tint), #FFFFFF 45%); box-shadow: 0 14px 40px rgba(153, 1, 0, 0.14); }
+summary { list-style: none; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 16px; padding: 16px 18px; cursor: pointer; border-radius: 20px; }
+summary::-webkit-details-marker { display: none; }
+.num { font-family: var(--font-display); font-size: 42px; font-weight: 700; line-height: 1; min-width: 1.6ch; text-align: right; color: var(--crimson); font-variant-numeric: lining-nums tabular-nums; }
+.card[open] .num { color: var(--deep); }
+.ttl { min-width: 0; display: grid; gap: 4px; }
+.ttl b { font-weight: 600; font-size: 16px; line-height: 1.35; text-wrap: balance; color: var(--black); }
+.pages { font-size: 12px; color: var(--faint); letter-spacing: 0.04em; }
+.tick { width: 26px; height: 26px; border-radius: 50%; border: 1.5px solid var(--line); display: grid; place-items: center; font-size: 14px; color: transparent; flex: none; }
+.card.done .tick { background: var(--deep); border-color: var(--deep); color: #FBFBFB; font-weight: 700; }
+.card.done .num { color: var(--faint); }
+.card.done { border-color: rgba(153, 1, 0, 0.5); }
+
+.answer { padding: 4px 22px 22px 22px; position: relative; }
+.answer-in { max-width: 66ch; display: grid; gap: 14px; border-top: 1px solid var(--line); padding-top: 18px; }
+.answer p { margin: 0; line-height: 1.75; }
+.answer strong { color: var(--black); font-weight: 700; background: linear-gradient(transparent 62%, rgba(197, 3, 55, 0.2) 62%); }
+.answer ul, .answer ol { margin: 0; padding-left: 1.3em; display: grid; gap: 8px; }
+.answer li { line-height: 1.7; padding-left: 4px; }
+.answer ul li::marker { color: var(--crimson); }
+.answer ol li::marker { color: var(--crimson); font-weight: 700; }
+.dop { display: inline-block; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 700; padding: 1px 8px; border-radius: 99px; background: var(--deep); color: #FBFBFB; vertical-align: 1px; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+.btn { padding: 10px 18px; border-radius: 12px; border: 1px solid var(--line); background: #FFFFFF; color: var(--ink); font-weight: 600; font-size: 13px; letter-spacing: 0.02em; }
+.btn:hover { border-color: var(--crimson); }
+.btn.primary { background: linear-gradient(135deg, var(--deep), var(--crimson)); border-color: transparent; color: #FBFBFB; }
+.btn.primary:hover { filter: brightness(1.1); }
+.card.done .btn.primary { background: var(--black); }
+
+/* self-test mode */
+.selftest .card:not(.shown) .answer-in { filter: blur(9px); user-select: none; pointer-events: none; }
+.veil { display: none; }
+.selftest .card:not(.shown) .veil { display: grid; place-items: center; position: absolute; inset: 24px 22px 70px; z-index: 2; }
+.veil button { padding: 12px 22px; border-radius: 99px; border: 0; background: var(--deep); color: #FBFBFB; font-weight: 700; }
+
+.empty { display: none; text-align: center; padding: 48px 16px; color: var(--muted); border: 1px dashed var(--line); border-radius: 20px; }
+.empty.on { display: block; }
+.empty b { display: block; font-family: var(--font-display); font-size: 30px; color: var(--black); margin-bottom: 6px; }
+footer { margin-top: 40px; font-family: var(--font-display); font-size: 22px; color: var(--faint); text-align: center; font-style: italic; }
+
+@media (max-width: 520px) {
+  .hero { padding: 34px 18px 24px; }
+  summary { grid-template-columns: auto minmax(0, 1fr); gap: 12px; padding: 14px; }
+  .tick { display: none; }
+  .num { font-size: 34px; }
+  .answer { padding: 2px 16px 18px; }
+  .card.done .num::after { content: " ✓"; font-size: 16px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .bar > i { transition: none; } }
+
+/* tabs, plan, brief */
+.tabs { display: flex; gap: 8px; margin-top: 16px; }
+.tabs .chip { padding: 11px 22px; font-size: 14px; }
+.panel { border: 1px solid var(--line); border-radius: 20px; background: #FFFFFF; padding: 20px; display: grid; gap: 14px; min-width: 0; }
+.panel h2 { font-family: var(--font-display); font-size: 30px; line-height: 1.1; margin: 0; color: var(--black); font-weight: 700; }
+.panel h3 { margin: 0; font-size: 12.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--deep); font-weight: 700; }
+.panel p { margin: 0; color: var(--muted); max-width: 60ch; }
+.pv { display: grid; gap: 16px; padding-top: 18px; }
+.setrow { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.date { padding: 11px 14px; border-radius: 12px; border: 1px solid var(--line); background: #FFFFFF; color: var(--ink); font: inherit; min-width: 0; }
+.date:focus-visible { outline: 2px solid var(--crimson); outline-offset: 2px; }
+.hint { color: var(--deep); font-weight: 600; font-size: 13px; }
+.top { grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 8px 20px; background: linear-gradient(160deg, var(--tint), #FFFFFF 60%); border-color: var(--crimson); }
+.big { font-family: var(--font-display); font-size: 84px; line-height: 0.9; font-weight: 700; color: var(--crimson); font-variant-numeric: lining-nums; }
+.topt { display: grid; gap: 4px; min-width: 0; }
+.topt b { font-size: 17px; color: var(--black); }
+.topt span { color: var(--muted); font-size: 14px; }
+.top .btn { grid-column: 1 / -1; justify-self: start; }
+.today { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.stat { border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px; background: #FFFFFF; display: grid; gap: 2px; }
+.stat b { font-family: var(--font-display); font-size: 40px; line-height: 1; color: var(--deep); font-variant-numeric: lining-nums; }
+.stat span { font-size: 13px; color: var(--muted); }
+.rows { display: grid; }
+.prow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 12px 0; border-top: 1px solid var(--line); }
+.pn { font-family: var(--font-display); font-weight: 700; font-size: 28px; color: var(--crimson); min-width: 1.6ch; text-align: right; line-height: 1; font-variant-numeric: lining-nums; }
+.pt { flex: 1 1 200px; min-width: 0; font-weight: 600; line-height: 1.35; color: var(--black); }
+.pb { display: flex; gap: 8px; flex-wrap: wrap; }
+.btn.sm { padding: 8px 14px; font-size: 12.5px; border-radius: 10px; }
+.btn.ok { background: var(--deep); color: #FBFBFB; border-color: var(--deep); }
+.sch { display: grid; }
+.srow { display: grid; grid-template-columns: 7.5em minmax(0, 1fr); gap: 8px 12px; padding: 10px 0; border-top: 1px solid var(--line); align-items: start; }
+.sd { font-weight: 700; font-size: 13px; color: var(--black); }
+.sd small { display: block; font-weight: 500; color: var(--faint); font-size: 12px; }
+.sn { display: flex; flex-wrap: wrap; gap: 6px; min-width: 0; color: var(--muted); font-size: 13px; }
+.np { padding: 2px 10px; border-radius: 99px; background: var(--tint); border: 1px solid var(--line); font-size: 12.5px; font-weight: 700; color: var(--deep); min-width: 2.4em; text-align: center; }
+.np.dn { background: var(--deep); color: #FBFBFB; border-color: var(--deep); }
+.srow.exam .sd { color: var(--crimson); }
+details.more > summary { display: block; padding: 0; font-weight: 600; color: var(--deep); cursor: pointer; border-radius: 8px; }
+details.more > summary:focus-visible { outline: 2px solid var(--crimson); }
+
+.keys { display: none; padding-top: 18px; border-top: 1px solid var(--line); gap: 14px; max-width: 66ch; }
+.brief .keys { display: grid; }
+.brief .answer-in { display: none; }
+.brief .veil { display: none !important; }
+.kc { display: flex; flex-wrap: wrap; gap: 6px; }
+.kc span { padding: 4px 12px; border-radius: 99px; background: var(--deep); color: #FBFBFB; font-size: 12.5px; font-weight: 600; }
+.keys h4 { margin: 0; font-size: 11.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--deep); font-weight: 700; }
+.keys ol { margin: 0; padding-left: 1.3em; display: grid; gap: 8px; }
+.keys li::marker { color: var(--crimson); font-weight: 700; }
+.keys li { line-height: 1.6; }
+
+@media (max-width: 520px) {
+  .top { grid-template-columns: minmax(0, 1fr); }
+  .big { font-size: 64px; }
+  .srow { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+  .panel { padding: 16px; }
+}
+
+/* skeleton */
+.skel { border-left: 3px solid var(--crimson); background: var(--tint); border-radius: 0 14px 14px 0; padding: 12px 16px; display: grid; gap: 8px; }
+.skel h4 { margin: 0; font-size: 11.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--deep); font-weight: 700; }
+.skel ol { margin: 0; padding-left: 1.3em; display: grid; gap: 4px; font-size: 14px; }
+.skel li { line-height: 1.5; }
+.tabs .chip { padding: 11px 18px; }
+.stp { display: flex; flex-wrap: wrap; gap: 8px; }
+.lc { font-size: 16px; line-height: 1.8; max-width: 62ch; }
+.lc strong, .cl strong { font-weight: 700; color: var(--black); background: linear-gradient(transparent 62%, rgba(197, 3, 55, 0.2) 62%); }
+.lin { font-size: 12.5px; color: var(--faint); font-weight: 600; }
+.lsk { margin: 0; padding-left: 1.4em; display: grid; gap: 8px; font-size: 16px; line-height: 1.5; }
+.lsk li::marker { color: var(--crimson); font-weight: 700; }
+.blank { background: rgba(197, 3, 55, 0.16); color: transparent; border-bottom: 2px solid var(--crimson); border-radius: 4px; cursor: pointer; padding: 0 2px; user-select: none; }
+.blank.on { color: var(--black); background: rgba(197, 3, 55, 0.07); font-weight: 700; user-select: auto; }
+.cl { max-width: 66ch; line-height: 1.95; }
+.cl p { margin: 0 0 12px; color: var(--ink); max-width: none; }
+.cl ul, .cl ol { padding-left: 1.3em; margin: 0 0 12px; }
+.rp { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 12px; align-items: center; padding: 12px 0; border-top: 1px solid var(--line); cursor: pointer; }
+.rp .tx { filter: blur(8px); user-select: none; line-height: 1.4; }
+.rp.on .tx { filter: none; }
+#learn-view .panel { scroll-margin-top: 12px; }
+.lnav { position: sticky; bottom: calc(env(safe-area-inset-bottom, 0px) + 8px); z-index: 5; background: rgba(255, 255, 255, 0.96); padding: 10px 0; border-top: 1px solid var(--line); }
+</style>
+
+<div class="wrap">
+  <header class="hero">
+    <div class="eyebrow">Дифференцированный зачёт</div>
+    <h1>Философия<span>40 билетов</span></h1>
+    <div class="progress-row">
+      <div class="progress-text"><span>Выучено</span><span id="pt">0 из 40</span></div>
+      <div class="bar" role="progressbar" aria-label="Прогресс" aria-valuemin="0" aria-valuemax="40" aria-valuenow="0" id="pb"><i id="pf"></i></div>
+    </div>
+    <p class="note">Основа: учебник «Основы философии» / под ред. О. Ю. Рыбакова. М.: Университет имени О.Е. Кутафина (МГЮА), 2024. В скобках указаны страницы учебника. Учебник охватывает западную традицию и не содержит отдельных разделов по Индии, Китаю, космизму, онтологии и гносеологии права; в этих ответах (5, 6, 18, 39, 40) материал собран из разных глав, а общеизвестные сведения вне учебника помечены словом «Дополнение».</p>
+  </header>
+</div>
+
+<nav class="wrap tabs" aria-label="Разделы">
+  <button type="button" class="chip" data-view="plan" aria-pressed="true">План</button>
+  <button type="button" class="chip" data-view="all" aria-pressed="false">Все билеты</button>
+  <button type="button" class="chip" data-view="learn" aria-pressed="false">Учить</button>
+</nav>
+<section class="wrap" id="plan-view" aria-live="polite"></section>
+<section class="wrap" id="learn-view" hidden></section>
+<div id="all-view" hidden>
+<div class="toolbar">
+  <div class="toolbar-in">
+    <input class="search" id="q" type="search" placeholder="Поиск по билетам: Платон, свобода, истина…" autocomplete="off" aria-label="Поиск по билетам">
+    <div class="chips">
+      <button class="chip" data-f="all" aria-pressed="true">Все</button>
+      <button class="chip" data-f="todo" aria-pressed="false">Осталось</button>
+      <button class="chip" data-f="done" aria-pressed="false">Выучено</button>
+      <button class="chip ghost" id="st" aria-pressed="false">Самопроверка</button>
+      <button class="chip" id="br" aria-pressed="false">Кратко</button>
+      <button class="chip" id="rnd">Случайный билет</button>
+      <button class="chip" id="col">Свернуть всё</button>
+    </div>
+  </div>
+</div>
+
+<main class="wrap">
+  <div class="count" id="cnt"></div>
+  <div class="list" id="list">
+    <details class="card" data-id="1">
+      <summary><span class="num">1</span><span class="ttl"><b>Мировоззрение, его структура и основные типы</b><span class="pages">с. 7–11, 31–39</span></span><span class="tick" aria-hidden="true">✓</span></summary>
+      <div class="answer">
+        <div class="veil"><button type="button" data-act="reveal">Показать ответ</button></div>
+        <div class="answer-in"><p>Мировоззрение — совокупность взглядов, оценок и представлений человека о мире, о своём месте и предназначении в нём, о нормах поведения и отношениях с людьми. Термин (Weltanschauung) впервые встречается у Канта, затем его развил Шеллинг. Главная особенность мировоззрения: оно всегда чьё-то (индивида, группы, эпохи), потому что включает не только знания, но и ценности, идеалы, чувства, цели. Оно складывается стихийно в жизни: общество «пересаживает» в человека свои нормы (интериоризация).</p><p>Структура мировоззрения:</p><ul><li>миропонимание — знания о природе, обществе и себе (житейский, религиозный, философский уровни);</li><li>мировосприятие — чувственно-эмоциональное и рациональное;</li><li>отношение человека к миру — идеалы, цели, оценки, понимание своего места;</li><li>программа практических действий.</li></ul><p>По-другому (гносеологически) в мировоззрении выделяют конкретные знания, их интерпретацию, оценки знания и убеждения (ценности).</p><p>Исторические типы: <strong>мифология</strong>, <strong>религия</strong>, <strong>философия</strong>.</p><ul><li>Миф основан на мистической связи частей космоса, синкретичен (соединяет религию, зачатки науки и философии), мыслит образами, одушевляет природу; идеал — прошлое («золотой век»).</li><li>Религия опирается на веру в сверхъестественное, Бога-творца, имеет культ и религиозные организации; от мифа отличается культом и трансцендентной реальностью, недоступной научному исследованию.</li><li>Философия рациональна, пользуется понятиями, критична к другим типам мировоззрения, антропоцентрична.</li></ul><p>Типы не вытесняют друг друга: у человека могут сочетаться мифологические, религиозные и научные элементы. Кроме того, выделяют обыденное и научное мировоззрение.</p></div>
+        <div class="actions"><button type="button" class="btn primary" data-act="done">Отметить выученным</button><button type="button" class="btn" data-act="close">Свернуть</button><button type="button" class="btn" data-act="plan">К плану</button></div>
+      </div>
+    </details>
+    <details class="card" data-id="2">
+      <summary><span class="num">2</span><span class="ttl"><b>Предмет философии</b><span class="pages">с. 12–15, 39–41</span></span><span class="tick" aria-hidden="true">✓</span></summary>
+      <div class="answer">
+        <div class="veil"><button type="button" data-act="reveal">Показать ответ</button></div>
+        <div class="answer-in"><p>Слово «философия» восходит к Пифагору и означает «любовь к мудрости». Мудрость — это не только знание, но и понимание должного и недолжного, справедливого и несправедливого, поиск смысла существования.</p><p>Предмет философии — общее в системе «мир — человек»: мир (материя, природа, бытие), человек (сознание, личность, общество) и их взаимоотношения. Для философии специфический объект — отношение «человек — мир», исследуемое в самом общем плане, чтобы человек получил жизненные ориентиры.</p><p>Виды отношений человека и мира:</p><ul><li>онтологические (что первично — мир или человек, материя или дух; проблема первоначала);</li><li>гносеологические (познаваем ли мир, чем ограничено знание);</li><li>аксиологические (оценка мира с позиции интересов);</li><li>предметно-преобразовательные (человек создаёт «второй мир» культуры).</li></ul><p>Философия ставит мировоззренческие вопросы, на которые наука не отвечает: существует ли Бог, в чём смысл жизни, что такое добро и зло. Б. Рассел называл её «ничьей землёй» между теологией и наукой: как теология, она рассуждает о том, что недоступно точному знанию, но, как наука, апеллирует к разуму. Особенность философии: она сама для себя проблема, каждый крупный мыслитель переопределяет её предмет.</p></div>
+        <div class="actions"><button type="button" class="btn primary" data-act="done">Отметить выученным</button><button type="button" class="btn" data-act="close">Свернуть</button><button type="button" class="btn" data-act="plan">К плану</button></div>
+      </div>
+    </details>
+    <details class="card" data-id="3">
+      <summary><span class="num">3</span><span class="ttl"><b>Структура философского знания</b><span class="pages">с. 16–17, 41</span></span><span class="tick" aria-hidden="true">✓</span></summary>
+      <div class="answer">
+        <div class="veil"><button type="button" data-act="reveal">Показать ответ</button></div>
+        <div class="answer-in"><p>Структура отражает претензию философии на предельные основания бытия, мышления и действия. Разделы философии:</p><ul><li>онтология (метафизика) — учение о бытии;</li><li>гносеология (теория познания);</li><li>этика — философия морали;</li><li>логика — учение о формах мышления;</li><li>эстетика — о прекрасном и безобразном;</li><li>аксиология — учение о ценностях;</li><li>философская антропология — о сущности человека;</li><li>социальная философия — об обществе;</li><li>философия истории — о закономерностях развития общества;</li><li>частные философские теории (философия науки, техники, политики, культуры, религии, права).</li></ul><p>Иногда добавляют праксиологию (учение об основах практической деятельности). Разделы соответствуют видам отношений человека и мира. Философия права входит в структуру потому, что право — масштабное явление, нуждающееся в философской рефлексии и систематизации принципов, лежащих в его основе.</p></div>
+        <div class="actions"><button type="button" class="btn primary" data-act="done">Отметить выученным</button><button type="button" class="btn" data-act="close">Свернуть</button><button type="button" class="btn" data-act="plan">К плану</button></div>
+      </div>
+    </details>
+    <details class="card" data-id="4">
+      <summary><span class="num">4</span><span class="ttl"><b>Функции философии</b><span class="pages">с. 23–30</span></span><span class="tick" aria-hidden="true">✓</span></summary>
+      <div class="answer">
+        <div class="veil"><button type="button" data-act="reveal">Показать ответ</button></div>
+        <div class="answer-in"><p>Функции — направления воздействия философии на общество и личность.</p><ol><li><strong>Гносеологическая</strong> — философия делает предметом саму познавательную деятельность, нацелена на истину, процедуры обоснования, задаёт стандарты интеллектуальной честности.</li><li><strong>Методологическая</strong> — учение о способах и средствах достижения целей деятельности: вводит и систематизирует термины, классифицирует объекты, организует диалог, устанавливает нормы рассуждения. Опасны «методологический негативизм» и «методологическая эйфория».</li><li><strong>Мировоззренческая</strong> — философия как наиболее развитый теоретически тип мировоззрения; обеспечивает целостность и непротиворечивость взглядов.</li><li><strong>Аксиологическая</strong> — анализ ценностей как жизненных идеалов; философия не навязывает ценности, а вскрывает их происхождение и совместимость.</li><li><strong>Критическая</strong> — деятельное сомнение, рефлексия, выявление догматизма и скрытых интересов; но критика не должна уничтожать все ценности.</li></ol><p>В юридической сфере проявляются также герменевтическая (толкование правовых текстов), воспитательная (формирует правовую культуру и правосознание) и прогностическая (моделирование будущего права) функции.</p></div>
+        <div class="actions"><button type="button" class="btn primary" data-act="done">Отметить выученным</button><button type="button" class="btn" data-act="close">Свернуть</button><button type="button" class="btn" data-act="plan">К плану</button></div>
+      </div>
+    </details>
+    <details class="card" data-id="5">
+      <summary><span class="num">5</span><span class="ttl"><b>Философия Древней Индии</b><span class="pages">Дополнение · с. 12, 118, 179–180, 253</span></span><span class="tick" aria-hidden="true">✓</span></summary>
+      <div class="answer">
+        <div class="veil"><button type="button" data-act="reveal">Показать ответ</button></div>
+        <div class="answer-in"><p>Учебник (с. 12) сознательно ограничен западной традицией, но упоминает индийские идеи: возникновение упанишад в «осевое время» (VIII–II вв. до н. э., по Ясперсу), тезис «Атман есть Брахман» (атман — основа индивидуального «Я», брахман — верховный принцип, абсолютное бытие), буддизм без верховного личного бога с идеалом нирваны как полного покоя ума, законы Ману как источник долга. Греческие философы, в отличие от индийских, не были жрецами.</p><p><span class="dop">Дополнение</span>. Источники — Веды и Упанишады. Ключевые понятия: брахман, атман, сансара (круговорот рождений), карма, мокша (освобождение). Школы делятся на ортодоксальные (признают авторитет Вед: санкхья, йога, ньяя, вайшешика, миманса, веданта) и неортодоксальные (буддизм, джайнизм, чарвака-локаята — материалистическое учение). Буддизм (Будда, VI–V вв. до н. э.): жизнь есть страдание, его причина — желания, путь освобождения — «восьмеричный путь», цель — нирвана. Философия тесно связана с религией и этикой, направлена на духовное освобождение.</p></div>
+        <div class="actions"><button type="button" class="btn primary" data-act="done">Отметить выученным</button><button type="button" class="btn" data-act="close">Свернуть</button><button type="button" class="btn" data-act="plan">К плану</button></div>
+      </div>
+    </details>
+    <details class="card" data-id="6">
+      <summary><span class="num">6</span><span class="ttl"><b>Философия Древнего Китая</b><span class="pages">Дополнение · с. 51, 179, 257</span></span><span class="tick" aria-hidden="true">✓</span></summary>
+      <div class="answer">
+        <div class="veil"><button type="button" data-act="reveal">Показать ответ</button></div>
+        <div class="answer-in"><p>В учебнике: в Китае мыслители были обременены государственной службой (с. 51); даосизм — мистическое индивидуалистическое учение, метафизическая альтернатива конфуцианству и этическая альтернатива легизму, его идея: «путь вверх и путь вниз — один и тот же» (с. 179); Конфуций предлагал опираться на нравственные регуляторы как более эффективные, чем закон (с. 257).</p><p><span class="dop">Дополнение</span>. Основные школы:</p><ul><li><strong>конфуцианство</strong> (Конфуций, «Лунь юй»): «жэнь» (человеколюбие), «ли» (ритуал, нормы), идеал «благородного мужа», управление через пример и нравственность;</li><li><strong>даосизм</strong> (Лао-цзы, «Дао дэ цзин»): «дао» — путь и первооснова мира, принцип «увэй» (недеяние, следование естественному ходу вещей);</li><li><strong>моизм</strong> (Мо-цзы): всеобщая любовь, польза;</li><li><strong>легизм</strong> (Шан Ян, Хань Фэй): порядок обеспечивается строгими законами и наказаниями.</li></ul><p>Китайская философия практична, сосредоточена на проблемах общества, государства и гармонии человека с миром.</p></div>
+        <div class="actions"><button type="button" class="btn primary" data-act="done">Отметить выученным</button><button type="button" class="btn" data-act="close">Свернуть</button><button type="button" class="btn" data-act="plan">К плану</button></div>
+      </div>
+    </details>
+    <details class="card" data-id="7">
+      <summary><span class="num">7</span><span class="ttl"><b>Генезис древнегреческой философии</b><span class="pages">с. 51–56, 124–127</span></span><span class="tick" aria-hidden="true">✓</span></summary>
+      <div class="answer">
+        <div class="veil"><button type="button" data-act="reveal">Показать ответ</button></div>
+        <div class="answer-in"><p>Философия возникла в греческих полисах VII–VI вв. до н. э. Предпосылки: греческие философы были свободными людьми (не жрецами, как в Индии, и не чиновниками, как в Китае); полисная система с выборностью и публичностью развивала логику и умение аргументировать; Малая Азия находилась на пересечении торговых путей, что давало знакомство с восточными астрономией и математикой; значение имел сам греческий язык; рабство освободило время для творчества.</p><p>Периоды: архаический (VII–VI вв. до н. э.), классика (V–IV вв.), позднеантичный (эллинизм и Римская империя).</p><p>Первые философы искали архэ (первоначало) и природу (фисис) вещей:</p><ul><li>Милетская школа: Фалес — вода, Анаксимандр — апейрон (беспредельное), Анаксимен — воздух;</li><li>Гераклит (Эфес): огонь, логос, диалектика, борьба противоположностей («всё течёт»);</li><li>Элейская школа: Парменид — бытие едино, вечно, неизменно, небытия нет; Зенон — апории;</li><li>Пифагорейцы: основа всего — число;</li><li>Левкипп и Демокрит: атомы и пустота.</li></ul><p>Так формировались понятия бытия, становления, разума, космоса, природы, первоначала: мысль переходила от мифа к логосу.</p></div>
+        <div class="actions"><button type="button" class="btn primary" data-act="done">Отметить выученным</button><button type="button" class="btn" data-act="close">Свернуть</button><button type="button" class="btn" data-act="plan">К плану</button></div>
+      </div>
+    </details>
+    <details class="card" data-id="8">
+      <summary><span class="num">8</span><span class="ttl"><b>Софисты и Сократ: антропологизация философии</b><span class="pages">с. 56–59, 127–129</span></span><span class="tick" aria-hidden="true">✓</span></summary>
+      <div class="answer">
+        <div class="veil"><button type="button" data-act="reveal">Показать ответ</button></div>
+        <div class="answer-in"><p>Софисты (V в. до н. э.) — первые платные профессиональные учителя красноречия для граждан полисов, критерий знания у них — практическая польза. Протагор: «Человек есть мера всем вещам» — истина относительна и зависит от человека (релятивизм). Софисты отрицали старые устои, умели защищать «что угодно» (софизм Протагора и Еватла), поэтому к ним относились настороженно.</p><p>Сократ (ок. 470–399 до н. э.) выступил против релятивизма: истина существует и достигается общим согласием на основе понимания. Он ничего не писал, учил в живой беседе. Основал этический рационализм: добродетель есть знание, надо заботиться не о богатстве и славе, а о душе. Метод — диалектика как искусство диалога, майевтика («повивальное искусство»: знание рождается в беседе), ирония и опровержение. Был осуждён за «введение новых божеств и развращение юношества».</p><p>Антропологизация философии: центр внимания переместился с природы и космоса на человека, его знание, нравственность и поступки.</p></div>
+        <div class="actions"><button type="button" class="btn primary" data-act="done">Отметить выученным</button><button type="button" class="btn" data-act="close">Свернуть</button><button type="button" class="btn" data-act="plan">К плану</button></div>
+      </div>
+    </details>
+    <details class="card" data-id="9">
+      <summary><span class="num">9</span><span class="ttl"><b>Философские воззрения Платона</b><span class="pages">с. 59–61, 128–133</span></span><span class="tick" aria-hidden="true">✓</span></summary>
+      <div class="answer">
+        <div class="veil"><button type="button" data-act="reveal">Показать ответ</button></div>
+        <div class="answer-in"><p>Платон (428–347 гг. до н. э.) — ученик Сократа, основатель Академии, создатель системы объективного идеализма.</p><p><strong>Учение об идеях.</strong> Реальность делится на мир идей (сверхчувственный, вечный, неизменный) и мир вещей (чувственный, возникающий и гибнущий). Вещи — «тени» и ухудшенные копии идей. Идей много, они образуют иерархию, высшая — Единое, или Благо. Идея — это общее, что присуще всем предметам рода (идея дерева, идея справедливости). Образ учения — миф о пещере: узники принимают тени за истину, освобождённый постепенно выходит к свету Солнца (Благу).</p><p><strong>Учение о душе.</strong> Душа подобна колеснице с возничим и двумя конями: один тянет к миру идей, другой — к земле; уравновесить их может разум. Души бессмертны, переселяются (метемпсихоз). В душе три начала: разумное (философы), волевое (воины), вожделеющее (земледельцы, ремесленники, торговцы).</p><p><strong>Познание</strong> — припоминание (анамнесис): душа когда-то созерцала идеи, при встрече с вещью она «узнаёт» идею. Главное орудие — умозрение («внутренние глаза» разума), метод — диалектика.</p><p><strong>Государство.</strong> Идеальное государство устроено по образцу души: философы правят, воины защищают, производители трудятся; каждый занимается одним делом, в этом справедливость. Платон отрицает частную собственность (в отличие от Аристотеля).</p></div>
+        <div class="actions"><button type="button" class="btn primary" data-act="done">Отметить выученным</button><button type="button" class="btn" data-act="close">Свернуть</button><button type="button" class="btn" data-act="plan">К плану</button></div>
+      </div>
+    </details>
+    <details class="card" data-id="10">
+      <summary><span class="num">10</span><span class="ttl"><b>Идеи Аристотеля</b><span class="pages">с. 60–62, 133–136</span></span><span class="tick" aria-hidden="true">✓</span></summary>
+      <div class="answer">
+        <div class="veil"><button type="button" data-act="reveal">Показать ответ</button></div>
+        <div class="answer-in"><p>Аристотель — ученик Платона, основатель Ликея, учитель Александра Македонского, автор «Метафизики» («первая философия»), «Физики», «Политики», логических трактатов «Органон».</p><p><strong>Критика Платона.</strong> Идея не существует отдельно от вещи: она находится в самой вещи как общее. Подлинным (актуальным) бытием обладают единичные чувственные вещи.</p><p><strong>Бытие.</strong> Всякая вещь — единство материи и формы. Материя пассивна, это «возможность» (потенция); форма — «действительность возможности» (акт). Пример: глина и форма кувшина у гончара. Единство материи и формы даёт сущность. Движение объясняют четыре причины: материальная, формальная, действующая, целевая. Для описания бытия служат десять категорий (сущность, качество, количество, отношение, место, время, действие, страдание, обладание, положение).</p><p><strong>Познание.</strong> «Все люди от природы стремятся к знанию». Основная задача философии — выявить и познать общее в вещах. Он создал формальную логику (учение о формах мышления). <span class="dop">Дополнение</span>: познание у него идёт от ощущений к опыту и общему, затем — к дедуктивным выводам (силлогистика).</p><p><strong>Общество.</strong> Человек — «животное социальное». Государство — высшая форма общения ради блага. Три правильные формы (монархия, аристократия, полития) и три неправильные (тирания, олигархия, демократия). Опора государства — средний класс. Различал естественное и рукотворное право.</p></div>
+        <div class="actions"><button type="button" class="btn primary" data-act="done">Отметить выученным</button><button type="button" class="btn" data-act="close">Свернуть</button><button type="button" class="btn" data-act="plan">К плану</button></div>
+      </div>
+    </details>
+    <details class="card" data-id="11">
+      <summary><span class="num">11</span><span class="ttl"><b>Средневековая философия</b><span class="pages">с. 62–65</span></span><span class="tick" aria-hidden="true">✓</span></summary>
+      <div class="answer">
+        <div class="veil"><button type="button" data-act="reveal">Показать ответ</button></div>
+        <div class="answer-in"><p>Переход к феодализму сопровождался утверждением монотеизма. Центр мировоззрения — Бог (теоцентризм), онтология основана на идее творения, гносеология — на идее откровения. Философия подчинена богословию («служанка богословия»). Периоды:</p><ul><li><strong>апологетика</strong> — защита христианства от язычников средствами античной философии (Иустин, Тертуллиан, Климент Александрийский, Ориген);</li><li><strong>патристика</strong> — разработка христианских доктрин «отцами церкви»: восточная (Афанасий Великий, Василий Великий, Григорий Нисский) и западная (Августин). Августин («О граде Божием», «Исповедь»): два града — Божий и земной; креационизм (мир создан «из ничего»); зло — искажение образа Божьего; время существует в душе («настоящее настоящего»); неравенство неизбежно;</li><li><strong>схоластика</strong> — рациональное доказательство религии, вера и разум не противоречат друг другу (Эриугена, Ансельм Кентерберийский, Абеляр, Оккам, Фома Аквинский с «Суммой теологии»).</li></ul><p>Спор об универсалиях: <strong>реализм</strong> (общие понятия существуют реально, независимо от вещей — Ансельм, Фома) и <strong>номинализм</strong> (универсалии — только имена, Росцелин, Дунс Скот, Оккам).</p></div>
+        <div class="actions"><button type="button" class="btn primary" data-act="done">Отметить выученным</button><button type="button" class="btn" data-act="close">Свернуть</button><button type="button" class="btn" data-act="plan">К плану</button></div>
+      </div>
+    </details>
+    <details class="card" data-id="12">
+      <summary><span class="num">12</span><span class="ttl"><b>Мировоззрение и основные философские идеи эпохи Возрождения</b><span class="pages">с. 65–69</span></span><span class="tick" aria-hidden="true">✓</span></summary>
+      <div class="answer">
+        <div class="veil"><button type="button" data-act="reveal">Показать ответ</button></div>
+        <div class="answer-in"><p>Черты эпохи: антропоцентризм (человек — высшая ценность), возвращение к идеалам Античности, освобождение от церковной опеки, вера в познание, отказ от аскетизма, интерес к государству, развитие науки и искусства. Периоды:</p><ol><li><strong>гуманистический</strong> (XIV — перв. пол. XV в.): Данте, Петрарка (радость земной жизни, ценность внутреннего мира), Валла (эпикуреизм, наслаждение достойно);</li><li><strong>неоплатонический</strong>: Николай Кузанский («ученое незнание» — познание бесконечного нескончаемо), Пико делла Мирандола («О достоинстве человека» — человек сам творит себя, свобода выбора);</li><li><strong>натурфилософский</strong>: Бруно (бесконечная Вселенная, пантеизм, сожжён в 1600 г.), Коперник (гелиоцентризм, 1543 г.), Галилей.</li></ol><p>Общая черта — <strong>пантеизм</strong> (слияние Бога и природы). Появились социальные утопии: Т. Мор («Утопия», отмена частной собственности), Кампанелла («Город Солнца»), Ф. Бэкон («Новая Атлантида»).</p></div>
+        <div class="actions"><button type="button" class="btn primary" data-act="done">Отметить выученным</button><button type="button" class="btn" data-act="close">Свернуть</button><button type="button" class="btn" data-act="plan">К плану</button></div>
+      </div>
+    </details>
+    <details class="card" data-id="13">
+      <summary><span class="num">13</span><span class="ttl"><b>Философия Нового времени. Возникновение научной методологии</b><span class="pages">с. 70–75, 137</span></span><span class="tick" aria-hidden="true">✓</span></summary>
+      <div class="answer">
+        <div class="veil"><button type="button" data-act="reveal">Показать ответ</button></div>
+        <div class="answer-in"><p>XVII–XVIII вв.: становление капитализма, рождение современной науки. Главная задача — разработать метод получения достоверного знания; теория познания выходит на первый план (онтология — «метафизика эпохи науки»).</p><p><strong>Эмпиризм</strong> — источник знания опыт. Ф. Бэкон («Новый Органон», «знание — сила»): учение об идолах (рода, пещеры, площади, театра) как препятствиях; индукция — от частного к общему через эксперимент; «путь паука» (чистая теория), «муравья» (голый сбор фактов), «пчелы» (союз опыта и разума — истинный). Развили Гоббс, Локк, Беркли, Юм.</p><p><strong>Рационализм</strong> — источник знания разум. Декарт: сомнение во всём, «Мыслю, следовательно, существую», врождённые идеи, две субстанции (мыслящая и протяжённая — дуализм). Спиноза: единая субстанция (Бог, или природа) — монизм. Лейбниц: множество монад — плюрализм.</p><p>Сложилась механическая картина мира (Коперник — Ньютон).</p></div>
+        <div class="actions"><button type="button" class="btn primary" data-act="done">Отметить выученным</button><button type="button" class="btn" data-act="close">Свернуть</button><button type="button" class="btn" data-act="plan">К плану</button></div>
+      </div>
+    </details>
+    <details class="card" data-id="14">
+      <summary><span class="num">14</span><span class="ttl"><b>Политико-правовые идеи Т. Гоббса и Дж. Локка</b><span class="pages">с. 74–78</span></span><span class="tick" aria-hidden="true">✓</span></summary>
+      <div class="answer">
+        <div class="veil"><button type="button" data-act="reveal">Показать ответ</button></div>
+        <div class="answer-in"><p><strong>Гоббс</strong> («Левиафан»). Естественное состояние — «война всех против всех»; нет закона и справедливости, каждый имеет право на всё. Ради безопасности люди по общественному договору передают часть прав государству. Государство — искусственный «Левиафан», механизм гражданского мира.</p><p><strong>Локк</strong> («Второй трактат о правлении»). Естественное состояние — свобода и равенство. Государство создаётся договором для защиты права на жизнь, свободу и собственность. В отличие от Гоббса, граждане не должны безропотно терпеть власть: если правитель не оправдал доверие, народ вправе расторгнуть договор. Локк развил учение о разделении властей на законодательную, исполнительную и судебную. Идеи Локка повлияли на Французскую революцию и конституцию США.</p></div>
+        <div class="actions"><button type="button" class="btn primary" data-act="done">Отметить выученным</button><button type="button" class="btn" data-act="close">Свернуть</button><button type="button" class="btn" data-act="plan">К плану</button></div>
+      </div>
+    </details>
+    <details class="card" data-id="15">
+      <summary><span class="num">15</span><span class="ttl"><b>Идеи французского Просвещения</b><span class="pages">с. 78–83</span></span><span class="tick" aria-hidden="true">✓</span></summary>
+      <div class="answer">
+        <div class="veil"><button type="button" data-act="reveal">Показать ответ</button></div>
+        <div class="answer-in"><p>Просвещение опирается на разум, критикует суеверия и религиозные догмы, верит в прогресс. Два направления: деизм (Бог создал мир и не вмешивается) и материализм.</p><ul><li><strong>Вольтер</strong> — деист, противник фанатизма и атеизма («если бы Бога не было, его следовало бы выдумать»); естественные права: свобода, собственность, равенство.</li><li><strong>Монтескьё</strong> («О духе законов») — законы суть необходимые отношения из природы вещей; географический детерминизм (климат определяет режим; лучшая — умеренная зона); законы должны соответствовать особенностям страны.</li><li><strong>Руссо</strong> — виды неравенства (естественное, политическое, имущественное); частная собственность породила неравенство; государство — результат общественного договора; «назад к природе», воспитание сострадания.</li><li><strong>Дидро</strong> — «Энциклопедия»; материя движется и чувствует.</li><li><strong>Гольбах</strong> («Система природы») — материя вечна, фатализм, атеизм; <strong>Гельвеций</strong> («Об уме») — страсти и любовь к себе движут людьми.</li></ul></div>
+        <div class="actions"><button type="button" class="btn primary" data-act="done">Отметить выученным</button><button type="button" class="btn" data-act="close">Свернуть</button><button type="button" class="btn" data-act="plan">К плану</button></div>
+      </div>
+    </details>
+    <details class="card" data-id="16">
+      <summary><span class="num">16</span><span class="ttl"><b>Немецкая классическая философия</b><span class="pages">с. 83–89, 207–208, 257</span></span><span class="tick" aria-hidden="true">✓</span></summary>
+      <div class="answer">
+        <div class="veil"><button type="button" data-act="reveal">Показать ответ</button></div>
+        <div class="answer-in"><p>Середина XVIII — середина XIX в. Под влиянием Просвещения и Великой французской революции.</p><p><strong>Кант.</strong> Докритический период — космология (деизм). Критический: «Критика чистого разума», «практического разума», «способности суждения». «Коперниканский переворот»: не познание подстраивается под объект, а объект — под формы познания. «Вещь-в-себе» непознаваема, мы знаем «вещь-для-нас» (явление). Априорное знание не зависит от опыта; возможны априорные синтетические суждения (математика). Три ступени: чувственность (пространство и время), рассудок (категории), разум. Этика: категорический императив — «поступай так, чтобы максима твоей воли могла стать принципом всеобщего законодательства»; свобода как автономия воли. Право и государство выводит из природы человека.</p><p><strong>Фихте.</strong> Субъективный идеализм, «наукоучение»: исходное начало — «Я есть Я» (абсолютное Я), «не-Я» — природа; философия исходит из действия.</p><p><strong>Гегель.</strong> Объективный идеализм: развитие абсолютной идеи (логика, природа, дух). Диалектика: тезис — антитезис — синтез; законы: переход количества в качество, единство и борьба противоположностей, отрицание отрицания. Право проходит три ступени: абстрактное право, мораль, нравственность.</p></div>
+        <div class="actions"><button type="button" class="btn primary" data-act="done">Отметить выученным</button><button type="button" class="btn" data-act="close">Свернуть</button><button type="button" class="btn" data-act="plan">К плану</button></div>
+      </div>
+    </details>
+    <details class="card" data-id="17">
+      <summary><span class="num">17</span><span class="ttl"><b>Русская религиозная философия XIX – нач. XX вв.</b><span class="pages">с. 91–106</span></span><span class="tick" aria-hidden="true">✓</span></summary>
+      <div class="answer">
+        <div class="veil"><button type="button" data-act="reveal">Показать ответ</button></div>
+        <div class="answer-in"><p><strong>Особенности русской философии:</strong> антропоцентризм (тема человека, судьбы, смысла истории); выражение идей в публицистике и литературе; символизм и мистицизм; соборность («единство во множестве»); интерес к абсолюту; религиозный (православный) характер. Этапы: становление (IX — нач. XVIII в.), «построительный» (XVIII — перв. пол. XIX в.), Серебряный век, русская философия XX в. (в том числе эмигрантов).</p><p><strong>Славянофилы и западники.</strong> Славянофилы (Киреевский, Хомяков, братья Аксаковы, Самарин): самобытный путь России, православие, община, соборность, критика западного рационализма. Западники (Чаадаев, Белинский, Герцен, Огарев): Россия должна идти путём Европы, образование, критика крепостничества; Герцен — «крестьянский социализм».</p><p><strong>Религиозная философия:</strong></p><ul><li><strong>Н. Ф. Фёдоров</strong> — «Философия общего дела»: победа над смертью и воскрешение предков общим трудом человечества.</li><li><strong>В. С. Соловьёв</strong> — первая целостная система; идея всеединства; эволюция мира (минеральное, растительное, животное, человеческое царства и Царство Божие); учение о Софии (премудрости Божией); богочеловечество; любовь и «цельное знание» (сверхрационализм: синтез веры, разума и опыта).</li><li><strong>П. А. Флоренский</strong> («Столп и утверждение Истины») — всеединство, истина достижима через любовь и религию; символ, слово и имя как ключ к познанию.</li><li><strong>А. Ф. Лосев</strong> — последователь идеи всеединства, «Философия имени», «Диалектика мифа».</li><li><strong>Н. А. Бердяев</strong> — философия свободы: свобода добытийственна, творчество как тайна нового, различие человека, индивида и личности; личность — высшая ценность.</li><li><strong>И. А. Ильин</strong> — философия права: правосознание, три аксиомы (духовное достоинство, автономия, взаимное признание); «О сопротивлении злу силой».</li></ul><p>В советское время развитие идеализма было ограничено, приоритет получила марксистско-ленинская философия.</p></div>
+        <div class="actions"><button type="button" class="btn primary" data-act="done">Отметить выученным</button><button type="button" class="btn" data-act="close">Свернуть</button><button type="button" class="btn" data-act="plan">К плану</button></div>
+      </div>
+    </details>
+    <details class="card" data-id="18">
+      <summary><span class="num">18</span><span class="ttl"><b>Философия русского космизма</b><span class="pages">Дополнение · с. 92, 98–99</span></span><span class="tick" aria-hidden="true">✓</span></summary>
+      <div class="answer">
+        <div class="veil"><button type="button" data-act="reveal">Показать ответ</button></div>
+        <div class="answer-in"><p>В учебнике отдельного раздела нет: Н. О. Лосский называет идеи космизма и утопические концепции особенностью русской философии (с. 92), а наиболее оригинальной частью называют учение Н. Ф. Фёдорова. По Фёдорову, соединив науку и технику, человечество должно победить смерть и воскресить умерших; «неестественно» спрашивать, почему существует сущее, естественно — почему живущее умирает. Воскрешение — «общее дело» всех людей, оно требует такого воспитания, при котором дети делают главным делом воскрешение отцов. Идеи Фёдорова повлияли на Достоевского, Соловьёва и Циолковского.</p><p><span class="dop">Дополнение</span>. Космизм рассматривает человека как часть космоса и ответственного за его эволюцию: К. Э. Циолковский — освоение космоса («Земля — колыбель разума»); В. И. Вернадский — учение о биосфере и ноосфере (сфере разума); А. Л. Чижевский — влияние космических процессов на жизнь.</p></div>
+        <div class="actions"><button type="button" class="btn primary" data-act="done">Отметить выученным</button><button type="button" class="btn" data-act="close">Свернуть</button><button type="button" class="btn" data-act="plan">К плану</button></div>
+      </div>
+    </details>
+    <details class="card" data-id="19">
+      <summary><span class="num">19</span><span class="ttl"><b>Эволюция понятия бытия в западноевропейской философии</b><span class="pages">с. 124–139</span></span><span class="tick" aria-hidden="true">✓</span></summary>
+      <div class="answer">
+        <div class="veil"><button type="button" data-act="reveal">Показать ответ</button></div>
+        <div class="answer-in"><ul><li><strong>Античность.</strong> Первые философы искали архэ (первоначало). Парменид создал первую теорию бытия: бытие есть, небытия нет; оно едино, вечно, неизменно (шар); «мыслить и быть — одно и то же». Гераклит подчёркивал становление; Демокрит — атомы и пустота. Платон разделил бытие на идеи и вещи. Аристотель: материя и форма, потенция и акт, категории; пять смыслов бытия (подлинное/неподлинное, актуальное/потенциальное, необходимое/случайное, идеальное/материальное, истина/ложь).</li><li><strong>Средневековье.</strong> Бытие — творение Бога (креационизм); спор реализма и номинализма.</li><li><strong>Новое время.</strong> Центр — теория познания; онтология — наследница метафизики. Учение о субстанции: монизм (Спиноза), дуализм (Декарт), плюрализм (Лейбниц); материализм XVIII в. (механистический) и идеализм (Кант, Фихте, Гегель). Эмпиристы и позитивисты вообще сомневались в понятии бытия.</li><li><strong>Современность.</strong> Частнонаучные онтологии, неявные онтологические допущения науки. Н. Гартман: реальность — четыре слоя (неорганический, жизненный, душевный, духовный); «закон силы» (низший слой несёт высший) и «закон свободы» (высший слой автономен); ядро новой онтологии — модальный анализ (возможность, действительность, необходимость). Диалектический материализм: уровни движения материи (механический, физический, химический, биологический, социальный).</li></ul></div>
+        <div class="actions"><button type="button" class="btn primary" data-act="done">Отметить выученным</button><button type="button" class="btn" data-act="close">Свернуть</button><button type="button" class="btn" data-act="plan">К плану</button></div>
+      </div>
+    </details>
+    <details class="card" data-id="20">
+      <summary><span class="num">20</span><span class="ttl"><b>Пространство и время как философские категории</b><span class="pages">с. 63–64, 140–143</span></span><span class="tick" aria-hidden="true">✓</span></summary>
+      <div class="answer">
+        <div class="veil"><button type="button" data-act="reveal">Показать ответ</button></div>
+        <div class="answer-in"><p>Пространство и время — не вещи, но в науке их моделируют как параметры. Три подхода:</p><ul><li><strong>субстантивизм</strong> — абсолютные пространство и время существуют сами по себе (Ньютон; предшественники — Платон, Августин);</li><li><strong>реляционизм</strong> — протяжённость есть свойство тел, длительность — свойство событий и процессов (Лейбниц; диалектический материализм: формы существования материи; у разных уровней материи свои пространство и время — физическое, биологическое, социальное);</li><li><strong>субъективизм</strong> — это способ упорядочивания опыта: пространство — внешних восприятий, время — внутренних переживаний (Юм, Кант, Мах).</li></ul><p>Спор повлиял на создание теории относительности. Августин противопоставил время вечности и увидел прошлое и будущее как образы в душе («настоящее настоящего»). В мифе два времени (реальное и мифическое), в христианстве время линейно, в буддизме — циклично.</p></div>
+        <div class="actions"><button type="button" class="btn primary" data-act="done">Отметить выученным</button><button type="button" class="btn" data-act="close">Свернуть</button><button type="button" class="btn" data-act="plan">К плану</button></div>
+      </div>
+    </details>
+    <details class="card" data-id="21">
+      <summary><span class="num">21</span><span class="ttl"><b>Мировоззренческий смысл понятия «картина мира»</b><span class="pages">с. 35–38, 42</span></span><span class="tick" aria-hidden="true">✓</span></summary>
+      <div class="answer">
+        <div class="veil"><button type="button" data-act="reveal">Показать ответ</button></div>
+        <div class="answer-in"><p>Картина мира — совокупность знаний о мире, часто в образной форме; основной эволюционирующий элемент мировоззрения. Она отвечает на вопросы о происхождении и устройстве мира, месте человека, добре и зле, и тем самым даёт человеку ориентиры: место в мире, цели, ценности и нормы поведения. Исторически сменяют друг друга мифологическая (познание через рассказ о творении, образец для подражания, идеал в прошлом), религиозная и философская картины; вместе с ними развивается научная. Человек не познаёт мир «просто так»: он накладывает на него категориальную сетку (пространство, время, причина, система), и она определяет картину мира.</p></div>
+        <div class="actions"><button type="button" class="btn primary" data-act="done">Отметить выученным</button><button type="button" class="btn" data-act="close">Свернуть</button><button type="button" class="btn" data-act="plan">К плану</button></div>
+      </div>
+    </details>
+    <details class="card" data-id="22">
+      <summary><span class="num">22</span><span class="ttl"><b>Философская, религиозная и научная картины мира</b><span class="pages">с. 37–48</span></span><span class="tick" aria-hidden="true">✓</span></summary>
+      <div class="answer">
+        <div class="veil"><button type="button" data-act="reveal">Показать ответ</button></div>
+        <div class="answer-in"><p><strong>Религиозная:</strong> создана сверхъестественным существом (Богом), главный признак — вера; есть культ и организации; теоретический уровень — теология (догматы), обыденный — народные представления; образна, эмоциональна; центральна проблема загробной жизни.</p><p><strong>Философская:</strong> рациональное объяснение мира и человека в понятиях; критична; допускает разные базовые установки: материализм или идеализм (объективный и субъективный), монизм, дуализм, плюрализм, познавательный оптимизм или агностицизм и скептицизм, сенсуализм или рационализм, эмпиризм. Бог в идеализме — безличный Логос, Абсолют. Убедительна, прежде всего, опорой на науку своего времени.</p><p><strong>Научная:</strong> система теоретических представлений науки определённой эпохи об общих свойствах и закономерностях объективной реальности. Виды: натурфилософская (космоцентризм, геоцентризм Аристотеля — Птолемея), классическая механическая (Коперник — Ньютон, детерминизм), неклассическая квантово-релятивистская (теория относительности, квантовая механика, ДНК), постнеклассическая (нелинейность, глобальный эволюционизм, технонаука, глобализация).</p><p>Отличие: религия опирается на веру в трансцендентное, наука — на опыт и доказательство, философия — на разум и понятия; наука отвечает «как устроен мир», философия и религия — «зачем и для чего».</p></div>
+        <div class="actions"><button type="button" class="btn primary" data-act="done">Отметить выученным</button><button type="button" class="btn" data-act="close">Свернуть</button><button type="button" class="btn" data-act="plan">К плану</button></div>
+      </div>
+    </details>
+    <details class="card" data-id="23">
+      <summary><span class="num">23</span><span class="ttl"><b>Проблема познаваемости мира, её решение в античной философии</b><span class="pages">с. 42–43, 54–59, 127–130</span></span><span class="tick" aria-hidden="true">✓</span></summary>
+      <div class="answer">
+        <div class="veil"><button type="button" data-act="reveal">Показать ответ</button></div>
+        <div class="answer-in"><p>Большинство философов — познавательные оптимисты: мир принципиально познаваем (единство бытия и мышления, тождество микро- и макрокосма). Противоположные позиции — агностицизм (мир непознаваем) и скептицизм (познание ставится под сомнение: чувства обманывают).</p><p>В Античности:</p><ul><li><strong>Парменид</strong>: «одно и то же мыслить и быть»; чувства дают лишь мнение (докса), истина (алетейя) постигается разумом; небытие немыслимо;</li><li><strong>Гераклит</strong>: мир познаётся через логос — закон, общий для всего;</li><li><strong>Демокрит</strong>: атомы недоступны чувствам, но умопостигаемы;</li><li><strong>софисты</strong> (Протагор): истина относительна, зависит от человека — сомнение в общезначимом знании;</li><li><strong>Сократ</strong>: истина существует и достижима через диалог и понимание, добродетель есть знание;</li><li><strong>Платон</strong>: подлинное знание — об идеях, познаётся умозрением как припоминание; о чувственных вещах возможно лишь мнение;</li><li><strong>Аристотель</strong>: познаваемо общее, содержащееся в самих вещах; создал логику как орудие познания;</li><li><strong>античные скептики</strong> доказывали невозможность истинного суждения о действительности.</li></ul></div>
+        <div class="actions"><button type="button" class="btn primary" data-act="done">Отметить выученным</button><button type="button" class="btn" data-act="close">Свернуть</button><button type="button" class="btn" data-act="plan">К плану</button></div>
+      </div>
+    </details>
+    <details class="card" data-id="24">
+      <summary><span class="num">24</span><span class="ttl"><b>Субъект и объект познания</b><span class="pages">с. 40–43, 84–85, 177–181, 266</span></span><span class="tick" aria-hidden="true">✓</span></summary>
+      <div class="answer">
+        <div class="veil"><button type="button" data-act="reveal">Показать ответ</button></div>
+        <div class="answer-in"><p>Предмет философии — система «мир — человек»: мир (материя, природа, бытие, объективная реальность) выступает как <strong>объект</strong>, человек (сознание, личность, общество, социальная группа) — как <strong>субъект</strong>. Объект — то, на что направлена познавательная деятельность (природа, другие люди, социальные явления); субъект — тот, кто познаёт, ставит цели, формирует убеждения. «Объективное» — не зависящее от субъекта, «субъективное» — зависящее от него.</p><p>Кант совершил «коперниканский переворот»: центр философии — субъект, формы познания которого определяют, как нам является объект («вещь-в-себе» непознаваема, мы знаем явление). Обычное мышление двойственно: в сознании есть образ предмета и сознающее «Я»; благодаря рефлексии внимание смещается на самого субъекта. Восточные учения (даосизм, индийская мысль) считают это противопоставление иллюзией (недвойственное мышление). В религии, пока человек остаётся познающим субъектом, он противопоставлен высшей реальности. Ценностное отношение также субъектно-объектно: предмет включается в систему ценностей субъекта.</p></div>
+        <div class="actions"><button type="button" class="btn primary" data-act="done">Отметить выученным</button><button type="button" class="btn" data-act="close">Свернуть</button><button type="button" class="btn" data-act="plan">К плану</button></div>
+      </div>
+    </details>
+    <details class="card" data-id="25">
+      <summary><span class="num">25</span><span class="ttl"><b>Познание как процесс</b><span class="pages">с. 43, 180–186</span></span><span class="tick" aria-hidden="true">✓</span></summary>
+      <div class="answer">
+        <div class="veil"><button type="button" data-act="reveal">Показать ответ</button></div>
+        <div class="answer-in"><p>Теория познания (гносеология, эпистемология) изучает познавательную деятельность с точки зрения целей, средств и способов. Познание — «осуществлённое мышление», мысль в действии. Оно начинается в практике: возникают цели, то есть мысль о том, чего ещё нет; затем идёт целенаправленное изучение среды, отбор полезных и вредных свойств. Опыт преобразуется в знание — систему обоснованных истинных убеждений. Три понятия знания:</p><ul><li><strong>убеждение</strong> — ментальная установка с содержанием, выразимым суждением;</li><li><strong>обоснование</strong> — известны причины, по которым мы принимаем убеждение (в науке — известен способ проверки; аксиомы и очевидное не обосновываются);</li><li><strong>истина</strong> — цель познания.</li></ul><p>Знание отличается от информации: у знания есть носитель убеждения. Познавательная активность идёт от чувственного опыта к теоретическому осмыслению; Гегель видел истину как процесс становления. Результат познания применяется для решения задач; если он рассчитан на всеобщее использование, должен соответствовать стандартам научного сообщества.</p></div>
+        <div class="actions"><button type="button" class="btn primary" data-act="done">Отметить выученным</button><button type="button" class="btn" data-act="close">Свернуть</button><button type="button" class="btn" data-act="plan">К плану</button></div>
+      </div>
+    </details>
+    <details class="card" data-id="26">
+      <summary><span class="num">26</span><span class="ttl"><b>Основные виды и уровни познания</b><span class="pages">с. 43–44, 85, 173–175, 184–185</span></span><span class="tick" aria-hidden="true">✓</span></summary>
+      <div class="answer">
+        <div class="veil"><button type="button" data-act="reveal">Показать ответ</button></div>
+        <div class="answer-in"><p><strong>По источнику и уровню:</strong> чувственное (ощущения, восприятие, представления — сенсуализм, эмпиризм) и рациональное (понятия, суждения, умозаключения — рационализм). Кант выделял чувственный опыт, рассудок, разум. Формы чувственного и рационального познания перечислены по общему курсу.</p><p><strong>Научное познание:</strong> эмпирический уровень (наблюдаемые сущности — наблюдение, измерение, эксперимент) и теоретический (ненаблюдаемые — гипотезы, теории, абстракции).</p><p><strong>По типу:</strong> обыденное, научное, религиозное, философское (также мифологическое, художественное).</p><p><strong>Виды мышления</strong> (психология): наглядно-действенное, наглядно-образное, словесно-символическое; практическое и теоретическое; вербальное и визуальное. Философски значимы подлинное/неподлинное (Хайдеггер) и двойственное/недвойственное мышление.</p></div>
+        <div class="actions"><button type="button" class="btn primary" data-act="done">Отметить выученным</button><button type="button" class="btn" data-act="close">Свернуть</button><button type="button" class="btn" data-act="plan">К плану</button></div>
+      </div>
+    </details>
+    <details class="card" data-id="27">
+      <summary><span class="num">27</span><span class="ttl"><b>Специфика философского, научного, религиозного и обыденного познания</b><span class="pages">с. 31, 38–42, 183–186</span></span><span class="tick" aria-hidden="true">✓</span></summary>
+      <div class="answer">
+        <div class="veil"><button type="button" data-act="reveal">Показать ответ</button></div>
+        <div class="answer-in"><ul><li><strong>Обыденное</strong>: не существует отдельно, а встроено в повседневную практику; решает утилитарные задачи; характеризуется правдоподобием, пользой, интуицией, а не доказательностью; конкретно, ориентировано на традицию; сходно с мифологическим мышлением.</li><li><strong>Научное</strong>: два уровня (эмпирический и теоретический); оперирует абстракциями и идеальными объектами; создаёт специальный язык; цель — законы, всеобщие и необходимые связи; требует обоснованности для всех; даёт прогнозы (вероятностные); ценит полноту объяснения, а не простоту.</li><li><strong>Религиозное</strong>: основано на вере в сверхъестественное; предмет — трансцендентная реальность, недоступная научным методам; источник — откровение; теоретический уровень (теология, догматы) и обыденный (народная религия); опирается на культ.</li><li><strong>Философское</strong>: рационально, в понятиях; ставит предельные мировоззренческие вопросы, на которые наука не отвечает; критично и рефлексивно (познание делает предметом само себя); личностно (нет философии «вообще», есть системы мыслителей); связано с обыденным опытом.</li></ul></div>
+        <div class="actions"><button type="button" class="btn primary" data-act="done">Отметить выученным</button><button type="button" class="btn" data-act="close">Свернуть</button><button type="button" class="btn" data-act="plan">К плану</button></div>
+      </div>
+    </details>
+    <details class="card" data-id="28">
+      <summary><span class="num">28</span><span class="ttl"><b>Проблема истины и её критериев. Современные концепции истины</b><span class="pages">с. 24, 57, 88, 181–183</span></span><span class="tick" aria-hidden="true">✓</span></summary>
+      <div class="answer">
+        <div class="veil"><button type="button" data-act="reveal">Показать ответ</button></div>
+        <div class="answer-in"><p>Истина — цель любого познания. <strong>Классическая</strong> концепция: истина — соответствие суждения реальности («снег бел» истинно, если снег действительно бел). Абстрактные суждения (математические) соответствуют не фактам, а принятым определениям. Философия даёт познанию установку на истину как высшую ценность. Релятивизм (Протагор) сводит истину к мнению человека; скептицизм отрицает возможность её установления; Сократ — общезначимая истина; Гегель — истина как процесс, единство абсолютного и относительного.</p><p><strong>Критерии</strong> (по учебнику): очевидность («я существую»), обоснованность (вывод из других убеждений, подтверждение методом, эмпирическая проверка), согласие с разумом. <span class="dop">Дополнение</span>: в марксизме главный критерий — практика.</p><p><strong><span class="dop">Дополнение</span>. Современные концепции:</strong> корреспондентная (соответствие фактам), когерентная (непротиворечивость системе знания), прагматическая (истинно то, что работает и полезно), конвенциональная (результат договорённости), консенсусная (согласие участников дискурса); диалектико-материалистическая различает объективную, абсолютную и относительную истину.</p></div>
+        <div class="actions"><button type="button" class="btn primary" data-act="done">Отметить выученным</button><button type="button" class="btn" data-act="close">Свернуть</button><button type="button" class="btn" data-act="plan">К плану</button></div>
+      </div>
+    </details>
+    <details class="card" data-id="29">
+      <summary><span class="num">29</span><span class="ttl"><b>Понятие метода. Методология эмпирического познания</b><span class="pages">с. 16, 25, 74–75, 185</span></span><span class="tick" aria-hidden="true">✓</span></summary>
+      <div class="answer">
+        <div class="veil"><button type="button" data-act="reveal">Показать ответ</button></div>
+        <div class="answer-in"><p><strong>Метод</strong> — способ достижения цели; <strong>методология</strong> — учение о способах и средствах достижения целей деятельности, внутренняя организация и регуляция познания или преобразования объекта. Сегодня в основе — системный подход. Крайности: методологический негативизм и методологическая эйфория.</p><p>Эмпирический уровень имеет дело с наблюдаемыми объектами: <strong>наблюдение, измерение, эксперимент</strong>. Основатель эмпиризма Ф. Бэкон считал, что знание опирается на опыт и пользу; общие законы выводятся <strong>индукцией</strong> — от частного к общему; ощущения проверяются экспериментом. «Путь пчелы» — сочетание собранных фактов и их обработки рассуждением. Общенаучные методы (анализ, синтез) применимы на всех уровнях. Гоббс и Локк выводили знание из ощущений. <span class="dop">Дополнение</span>: результаты эмпирического уровня — факты, эмпирические обобщения и законы.</p></div>
+        <div class="actions"><button type="button" class="btn primary" data-act="done">Отметить выученным</button><button type="button" class="btn" data-act="close">Свернуть</button><button type="button" class="btn" data-act="plan">К плану</button></div>
+      </div>
+    </details>
+    <details class="card" data-id="30">
+      <summary><span class="num">30</span><span class="ttl"><b>Методология теоретического познания</b><span class="pages">с. 71, 85, 88–89, 126, 133, 185–186</span></span><span class="tick" aria-hidden="true">✓</span></summary>
+      <div class="answer">
+        <div class="veil"><button type="button" data-act="reveal">Показать ответ</button></div>
+        <div class="answer-in"><p>Теоретический уровень имеет дело с ненаблюдаемыми и неизмеримыми сущностями: выдвигаются <strong>гипотезы</strong>, строятся <strong>теории</strong> с помощью абстракций и идеальных объектов, создаётся специальный язык, позволяющий строить модели и получать новое знание без опыта; важна функция <strong>прогнозирования</strong>. Методы и приёмы:</p><ul><li><strong>идеализация</strong> и абстрагирование (платоновская линия, математика);</li><li><strong>аксиоматический метод</strong>: знание делится на требующее доказательств и не требующее их (Пифагор; аксиомы геометрии принимаются без обоснования);</li><li><strong>дедукция</strong> из ясных и очевидных начал (Декарт: сомнение, врождённые идеи);</li><li>трансцендентальный метод Канта — познание самих условий познания, априорные синтетические суждения;</li><li><strong>диалектический метод</strong> Гегеля: тезис — антитезис — синтез, законы диалектики;</li><li>системный подход, моделирование.</li></ul></div>
+        <div class="actions"><button type="button" class="btn primary" data-act="done">Отметить выученным</button><button type="button" class="btn" data-act="close">Свернуть</button><button type="button" class="btn" data-act="plan">К плану</button></div>
+      </div>
+    </details>
+    <details class="card" data-id="31">
+      <summary><span class="num">31</span><span class="ttl"><b>Общество как система. Философско-методологические подходы к анализу общества</b><span class="pages">с. 196–199, 211–216, 219–221, 226</span></span><span class="tick" aria-hidden="true">✓</span></summary>
+      <div class="answer">
+        <div class="veil"><button type="button" data-act="reveal">Показать ответ</button></div>
+        <div class="answer-in"><p>Общество — сложная, динамичная система со структурой, функциями и институтами. «Общество» нельзя сводить к группе людей, государству или цивилизации: можно понимать под ним систему отношений, норм, ценностей, статусов и институциональных моделей поведения. Герберт Спенсер описывал общество как социальный организм из трёх систем: регулятивной, производящей средства жизни и распределительной.</p><p>Подходы:</p><ul><li><strong>субъективистский</strong>: общество — союз действующих индивидов, результат их согласия о целях и средствах (М. Вебер, габитус Бурдьё); нормы и институты производны от ценностей и ожиданий людей;</li><li><strong>объективистский</strong>: общество — система отношений и институтов, существующая независимо от воли индивидов;</li><li><strong>идеальный (духовный)</strong> и <strong>материальный (натуралистический)</strong> подходы: решающую роль играют соответственно духовная жизнь людей или объективные условия, не зависящие от сознания;</li><li><strong>детерминизмы</strong>: географический, демографический, экономический (Маркс: общественное бытие определяет общественное сознание, производительные силы и производственные отношения, формации), технократический; противоположный — антинатуралистический подход (специфика каждого общества);</li><li>исторические концепции: Платон (государство как проекция души), Аристотель (роль среднего класса, формы правления), Августин (два града), Гоббс и Руссо (общественный договор).</li></ul></div>
+        <div class="actions"><button type="button" class="btn primary" data-act="done">Отметить выученным</button><button type="button" class="btn" data-act="close">Свернуть</button><button type="button" class="btn" data-act="plan">К плану</button></div>
+      </div>
+    </details>
+    <details class="card" data-id="32">
+      <summary><span class="num">32</span><span class="ttl"><b>Общественный прогресс, его критерии, направленность и исторические типы</b><span class="pages">с. 90, 219–229</span></span><span class="tick" aria-hidden="true">✓</span></summary>
+      <div class="answer">
+        <div class="veil"><button type="button" data-act="reveal">Показать ответ</button></div>
+        <div class="answer-in"><p><strong>Прогресс</strong> — развитие от низшего к высшему, от простого к сложному, от менее совершенного к более совершенному; <strong>социальный прогресс</strong> — переход общества или его элементов на более высокую ступень по объективным критериям. Идея оформилась в эпоху Просвещения. Единой концепции нет — от признания прогресса до его отрицания.</p><p><strong>Критерии</strong> у разных мыслителей:</p><ul><li>Спенсер — усложнение форм общественной жизни;</li><li>Маркс — развитие производительных сил;</li><li>Дюркгейм — разделение труда и осознание единства;</li><li>Кант — признание суверенных прав личности, «вечный мир»;</li><li>Конт — интеллектуальная эволюция (теологическая, метафизическая, позитивная стадии);</li><li>Михайловский — формирование развитого человека, социальная справедливость;</li><li>Бердяев — свобода, творчество, личность.</li></ul><p><strong>Направленность и типы:</strong></p><ul><li>линейная, ступенчатая: пять формаций по Марксу (первобытнообщинная, рабовладельческая, феодальная, капиталистическая, коммунистическая), результат классовой борьбы и революций; технологические стадии (архаичное, допромышленное, промышленное, индустриальное, постиндустриальное общество);</li><li>циклическая: Вико (божественная, героическая, человеческая эпохи), Леонтьев («первичная простота», «цветущая сложность», «вторичное смесительное упрощение»);</li><li>рационалистическое (Гегель — закономерный прогресс духа) и иррационалистическое понимание (Дильтей, Шпенглер, Бергсон — развитие непредсказуемо);</li><li>противоречивость прогресса (Руссо: совершенствование в одном оборачивается деградацией в другом).</li></ul></div>
+        <div class="actions"><button type="button" class="btn primary" data-act="done">Отметить выученным</button><button type="button" class="btn" data-act="close">Свернуть</button><button type="button" class="btn" data-act="plan">К плану</button></div>
+      </div>
+    </details>
+    <details class="card" data-id="33">
+      <summary><span class="num">33</span><span class="ttl"><b>Основные формы ценностного освоения бытия: мораль, право, религия, искусство</b><span class="pages">с. 16, 29, 38–40, 245–249, 256–259, 263–267</span></span><span class="tick" aria-hidden="true">✓</span></summary>
+      <div class="answer">
+        <div class="veil"><button type="button" data-act="reveal">Показать ответ</button></div>
+        <div class="answer-in"><p><strong>Ценность</strong> — положительная значимость явления, источник которой — человек, его цели и идеалы; изучает её аксиология. Ценностное освоение — оценка действительности и регуляция поведения.</p><ul><li><strong>Мораль</strong> — различение добра и зла, внутренний регулятор без специальных санкций; основа свободы и ответственности; Кант — категорический императив; Соловьёв — право как минимум нравственности.</li><li><strong>Право</strong> — система норм, обеспечиваемых государством; ценность права — в порядке, предсказуемости, защите жизни, свободы, достоинства; принципы: равенство, свобода, справедливость, разумность, добросовестность. Право ценно и само по себе, и через правовые ценности.</li><li><strong>Религия</strong> — вера в сверхъестественное, культ, нравственные нормы и традиции как основа культуры (Достоевский: «Если Бога нет, всё позволено»).</li><li><strong>Искусство</strong> (<span class="dop">Дополнение</span>) — освоение мира в художественных образах, эстетическая ценность (прекрасное и безобразное — предмет эстетики).</li></ul><p>Формы различаются способом воздействия: моральная оценка опирается на совесть и общественное мнение, правовая — на принуждение, религиозная — на веру, художественная — на образ и переживание.</p></div>
+        <div class="actions"><button type="button" class="btn primary" data-act="done">Отметить выученным</button><button type="button" class="btn" data-act="close">Свернуть</button><button type="button" class="btn" data-act="plan">К плану</button></div>
+      </div>
+    </details>
+    <details class="card" data-id="34">
+      <summary><span class="num">34</span><span class="ttl"><b>Справедливость и свобода как фундаментальные ценности юридической сферы</b><span class="pages">с. 206–210, 245–249, 256–259</span></span><span class="tick" aria-hidden="true">✓</span></summary>
+      <div class="answer">
+        <div class="veil"><button type="button" data-act="reveal">Показать ответ</button></div>
+        <div class="answer-in"><p><strong>Справедливость</strong> — категория нравственности, отражающая соотношение добра и зла. Её содержание исторически и культурно изменчиво, абсолютно одинакового понимания не было; в XX в. общее понимание закрепилось в международном праве через ценность жизни, безопасности, достоинства. Праву нужна справедливость, но равенства между ними нет: тоталитарный режим может объявить свои законы справедливыми. Гарантии — разделение властей, верховенство права, конституционные режимы. Платон видел в справедливости принцип государства; Руссо связывал зло с неравенством.</p><p><strong>Свобода</strong> в праве относительна: вне равенства право формирует и свободу, и несвободу. Различают внутреннюю (духовную) и внешнюю свободу. Кант: свобода — автономия воли, следование разумному принципу независимо от обстоятельств. Свобода не равна произволу: критерий меры свободы — <strong>ответственность</strong>. По учебнику, свобода — многоаспектное самоутверждение человека, реальная способность изменять и совершенствовать себя и обстоятельства, осознавая ценностные приоритеты. Опасности (Ильин): недооценка свободы и злоупотребление ею. Вместе справедливость, свобода, юридическое равенство, разумность и добросовестность — универсальные принципы права.</p></div>
+        <div class="actions"><button type="button" class="btn primary" data-act="done">Отметить выученным</button><button type="button" class="btn" data-act="close">Свернуть</button><button type="button" class="btn" data-act="plan">К плану</button></div>
+      </div>
+    </details>
+    <details class="card" data-id="35">
+      <summary><span class="num">35</span><span class="ttl"><b>Соотношение природного и социального в человеке</b><span class="pages">с. 210, 239–241, 255</span></span><span class="tick" aria-hidden="true">✓</span></summary>
+      <div class="answer">
+        <div class="veil"><button type="button" data-act="reveal">Показать ответ</button></div>
+        <div class="answer-in"><p>Проблема «вечная», обострена биотехнологической революцией. Две крайности: <strong>биологизаторство</strong> (абсолютизация природного: Ницше, Фрейд) и <strong>социологизаторство</strong> (растворение человека в социальных структурах: Платон, структуралисты). Верно целостное понимание: человек — биосоциальное существо; его социальная сущность и природа формируются и проявляются в совместной деятельности (труд, сознание, общение с помощью речи, самоутверждение). Исторически усиливались и природные факторы (общение, взаимопомощь — на них указывали Дарвин и Кропоткин), и надприродные (сознание, целенаправленная деятельность, зрелая свобода, культура). Потребности человека уже не удовлетворяются чисто природными средствами. Причины преступного поведения следует искать не в «генах преступности», а в социальной среде. Два подхода: эвдемонистический (природные влечения ведут к благу, ограничения культуры искажают) и культурный (сущность человека обретается в культуре, потребности могут быть ложными).</p></div>
+        <div class="actions"><button type="button" class="btn primary" data-act="done">Отметить выученным</button><button type="button" class="btn" data-act="close">Свернуть</button><button type="button" class="btn" data-act="plan">К плану</button></div>
+      </div>
+    </details>
+    <details class="card" data-id="36">
+      <summary><span class="num">36</span><span class="ttl"><b>Сущность человека и смысл его жизни</b><span class="pages">с. 61, 67, 105, 114–115, 242–251</span></span><span class="tick" aria-hidden="true">✓</span></summary>
+      <div class="answer">
+        <div class="veil"><button type="button" data-act="reveal">Показать ответ</button></div>
+        <div class="answer-in"><p><strong>Сущность.</strong> Аристотель — человек «животное социальное»; Платон — основа человека душа; Пико делла Мирандола — человек сам творит себя; Сартр — «существование предшествует сущности», человек определяется выбором. <strong>Личность</strong> — проявление специфически человеческого: по Леонтьеву, основание личности — система деятельностей, по Бахтину — «субъект поступания»; структура: потребности, характер, самосознание, мировоззрение, ценностные ориентации; Бердяев различал человека, индивида и личность. Угроза — отчуждение (Гегель, Маркс). Личность и общество равновелики.</p><p><strong>Смысл жизни.</strong> Человек — субъект и цель общественного развития, основная ценность. Ориентиры: сохранять и укреплять жизнь, определить приоритетные ценности, найти баланс личных и социальных ценностей, спонтанности и рассудка, опираться на разум и нравственное сознание, иметь позитивный идеал, самосовершенствоваться, делать добро. Версии: Соловьёв — любовь и богочеловечество; Фёдоров — победа над смертью; Сартр — выбор и ответственность. Без смысла не было бы и философских поисков.</p></div>
+        <div class="actions"><button type="button" class="btn primary" data-act="done">Отметить выученным</button><button type="button" class="btn" data-act="close">Свернуть</button><button type="button" class="btn" data-act="plan">К плану</button></div>
+      </div>
+    </details>
+    <details class="card" data-id="37">
+      <summary><span class="num">37</span><span class="ttl"><b>Проблема свободы личности в истории философской мысли</b><span class="pages">с. 67, 82, 86, 105, 115, 207–209, 245–249</span></span><span class="tick" aria-hidden="true">✓</span></summary>
+      <div class="answer">
+        <div class="veil"><button type="button" data-act="reveal">Показать ответ</button></div>
+        <div class="answer-in"><ul><li><strong>Древность</strong>: Сократ — гармония знания, добродетели и свободы, образовательно-воспитательный аспект (так же в Индии); стоики, Спиноза, Гегель — свобода как познанная необходимость.</li><li><strong>Средневековье</strong>: подчинение человека Богу.</li><li><strong>Возрождение</strong>: Пико делла Мирандола — свобода выбора и самосозидания.</li><li><strong>Новое время</strong>: естественные права свободы (Локк, Руссо); Гольбах — фатализм, человек не свободен.</li><li><strong>Кант</strong>: свобода — действительность, априорное условие нравственности, автономия воли. Фихте — человек творит мир и культуру.</li><li><strong>Достоевский</strong>: роль иррационального; свобода ведёт к добру при согласии разума, чувств и бессознательного.</li><li><strong>Бердяев</strong>: свобода добытийственна, определяет личность изнутри, проявляется в творчестве. Ильин — опасности свободе.</li><li><strong>Экзистенциализм</strong>: Сартр — человек обречён выбирать, отсюда тревога и ответственность; Фромм — «бегство от свободы».</li></ul></div>
+        <div class="actions"><button type="button" class="btn primary" data-act="done">Отметить выученным</button><button type="button" class="btn" data-act="close">Свернуть</button><button type="button" class="btn" data-act="plan">К плану</button></div>
+      </div>
+    </details>
+    <details class="card" data-id="38">
+      <summary><span class="num">38</span><span class="ttl"><b>Взаимосвязь и взаимозависимость свободы и ответственности</b><span class="pages">с. 206–211, 247–249</span></span><span class="tick" aria-hidden="true">✓</span></summary>
+      <div class="answer">
+        <div class="veil"><button type="button" data-act="reveal">Показать ответ</button></div>
+        <div class="answer-in"><p>Свобода и ответственность — две стороны одного явления. Если действие совершено по необходимости, можно сослаться на обстоятельства; если по свободному выбору, причина — только воля и разум человека. Поэтому ответственность — критерий меры свободы, граница между свободой и произволом. Без ответственности свобода превращается в эгоизм, без свободы ответственность невозможна (ответственность не создаётся одним давлением воспитателей или санкциями). С появлением самосознания возникает эгоизм; его уравновешивает «благо общего существа»: полезно объективно лишь то, что полезно всем. Принимая социальную роль, человек становится субъектом и несёт за неё ответственность. По учебнику, ответственность — личностное качество, формирующееся в нравственном становлении: ощущение обязанности сохранять или развивать что-то в себе, других, обществе; правовая и групповая ответственность вторичны и зависят от нравственного основания. Самоограничение — условие правовой культуры; право нужно как инструмент интеграции, а не только контроля. Достоевский: без высшей идеи произвол нечем ограничить; Ильин: правосознание строится на самообязывании.</p></div>
+        <div class="actions"><button type="button" class="btn primary" data-act="done">Отметить выученным</button><button type="button" class="btn" data-act="close">Свернуть</button><button type="button" class="btn" data-act="plan">К плану</button></div>
+      </div>
+    </details>
+    <details class="card" data-id="39">
+      <summary><span class="num">39</span><span class="ttl"><b>Онтология права</b><span class="pages">с. 16–22, 253–262, 263–267</span></span><span class="tick" aria-hidden="true">✓</span></summary>
+      <div class="answer">
+        <div class="veil"><button type="button" data-act="reveal">Показать ответ</button></div>
+        <div class="answer-in"><p>В учебнике такого раздела нет, ответ собран из главы 1 и главы 7. Онтология — учение о бытии; онтология права отвечает, что такое право как форма бытия, как оно существует и откуда берётся.</p><ul><li><strong>Происхождение.</strong> Право возникает из необходимости организовать социальную жизнь; человек как биосоциальное существо нуждается в устойчивых правилах, обязанностях и ответственности. Идеалисты считают, что идея права даётся извне, материалисты выводят её из практики. Источники: Законы Хаммурапи, Законы XII таблиц, Законы Ману, Русская Правда.</li><li><strong>Существование.</strong> Право — социальная реальность: нормы, институты (суды, правоохранительные органы), тексты и ритуалы; категории правового бытия, правовой реальности, правового сознания, правового пространства.</li><li><strong>Типы правопонимания:</strong> естественное (прирождённые права, независимые от государства — Гроций, Локк, Руссо), позитивное (право — система норм, воля суверена: Остин, Кельзен), социологическое («живое право»: Эрлих, Муромцев), историческая школа (право из духа народа: Гуго, Савиньи, Пухта), интуитивное право Петражицкого.</li><li>Радбрух: право — факт, относящийся к ценности. Субъект права — и правовая, и философская категория (вопрос о правосубъектности ИИ и роботов).</li></ul></div>
+        <div class="actions"><button type="button" class="btn primary" data-act="done">Отметить выученным</button><button type="button" class="btn" data-act="close">Свернуть</button><button type="button" class="btn" data-act="plan">К плану</button></div>
+      </div>
+    </details>
+    <details class="card" data-id="40">
+      <summary><span class="num">40</span><span class="ttl"><b>Гносеология права</b><span class="pages">с. 16–22, 27–29, 260–267</span></span><span class="tick" aria-hidden="true">✓</span></summary>
+      <div class="answer">
+        <div class="veil"><button type="button" data-act="reveal">Показать ответ</button></div>
+        <div class="answer-in"><p>Гносеология права применяет общие закономерности познания — его условия, направленность, структуру, способы — к познанию права (гносеологическая функция философии в онтологическом аспекте): исследуются происхождение, свойства, назначение права, его место в жизни общества.</p><ul><li><strong>Пути познания</strong>: уровни — эмпирико-исторический (правовой обычай, историко-правовое наследие, эмпирические закономерности) и теоретический (концепции правопонимания). Познание права определяется ценностями и мировоззренческими основаниями исследователя и конкретно-исторической обстановкой.</li><li><strong>Методология</strong>: философская и научная методология задаёт панораму исследования; в юридических работах указывают используемые методы. Требуется интегративное понимание права.</li><li><strong>Герменевтика (толкование)</strong>: юридические тексты толкуются грамматически, логически, исторически, специально-юридически, телеологически; исходная точка — мировоззренческие подходы.</li><li><strong>Субъект познания права</strong>: человек как носитель правосознания (Н. Н. Алексеев, Ильин); ценностное отношение предполагает субъектно-объектное взаимодействие.</li><li><strong>Категории философии</strong> (бытие, сознание, истина, свобода, справедливость, лицо, объект — субъект и др.) конкретизируются в юридических науках.</li></ul></div>
+        <div class="actions"><button type="button" class="btn primary" data-act="done">Отметить выученным</button><button type="button" class="btn" data-act="close">Свернуть</button><button type="button" class="btn" data-act="plan">К плану</button></div>
+      </div>
+    </details>
+  </div>
+  <div class="empty" id="empty"><b>Ничего не найдено</b>Попробуйте другое слово или сбросьте фильтр.</div>
+  <footer>Crimson Noir</footer>
+</main>
+</div>
+
+<script>
+(function () {
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.card'));
+  var ids = cards.map(function (c) { return c.dataset.id; });
+  var byId = {};
+  cards.forEach(function (c) { byId[c.dataset.id] = c; });
+  var list = document.getElementById('list'), empty = document.getElementById('empty'), cnt = document.getElementById('cnt');
+  var q = document.getElementById('q'), planEl = document.getElementById('plan-view'), allEl = document.getElementById('all-view');
+  var filter = 'all', editing = false, hintMsg = '';
+
+  var S = { exam: '', start: '', learned: {} };
+  try {
+    var raw = localStorage.getItem('phil-state-v2');
+    if (raw) { var o = JSON.parse(raw); if (o && typeof o === 'object') { S.exam = o.exam || ''; S.start = o.start || ''; S.learned = o.learned || {}; } }
+  } catch (e) {}
+  function save() { try { localStorage.setItem('phil-state-v2', JSON.stringify(S)); } catch (e) {} }
+
+  var MONTHS = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'];
+  var WD = ['воскресенье', 'понедельник', 'вторник', 'среда', 'четверг', 'пятница', 'суббота'];
+  function pad(n) { return n < 10 ? '0' + n : '' + n; }
+  function ymd(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+  function parse(s) { var p = s.split('-'); return new Date(+p[0], +p[1] - 1, +p[2]); }
+  function today() { return ymd(new Date()); }
+  function diff(a, b) { return Math.round((parse(a) - parse(b)) / 864e5); }
+  function add(s, n) { var d = parse(s); d.setDate(d.getDate() + n); return ymd(d); }
+  function fmt(s) { var d = parse(s); return d.getDate() + ' ' + MONTHS[d.getMonth()]; }
+  function wd(s) { return WD[parse(s).getDay()]; }
+  function plural(n, a, b, c) { var m = n % 100, k = n % 10; if (m > 10 && m < 15) return c; if (k === 1) return a; if (k >= 2 && k <= 4) return b; return c; }
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function title(id) { return byId[id].querySelector('.ttl b').textContent; }
+
+  /* ---- план ---- */
+  var GAP = [1, 2, 4, 7, 10];
+  function reserveDays() {
+    var total = (S.start && S.exam) ? diff(S.exam, S.start) : 0;
+    return total >= 8 ? 2 : (total >= 4 ? 1 : 0);
+  }
+  function compute() {
+    if (!S.exam) return null;
+    var t = today(), left = diff(S.exam, t), R = reserveDays();
+    var P = { t: t, left: left, R: R, newIds: [], learnedToday: [], due: [], reviewedToday: 0, sched: [], review: false, quota: 0, unlearned: 0 };
+    if (left <= 0) return P;
+    var unl = ids.filter(function (i) { return !S.learned[i]; });
+    var lrn = ids.filter(function (i) { return S.learned[i]; });
+    P.unlearned = unl.length;
+    P.learnedToday = lrn.filter(function (i) { return S.learned[i].d === t; });
+    P.review = (left - R) <= 0;
+    var ld = left - R;
+    if (ld <= 0 && unl.length) ld = left;
+    if (ld > 0) {
+      P.quota = Math.ceil((unl.length + P.learnedToday.length) / ld);
+      var take = Math.max(0, P.quota - P.learnedToday.length);
+      P.newIds = P.learnedToday.concat(unl.slice(0, take));
+    }
+    P.reviewedToday = lrn.filter(function (i) { return S.learned[i].l === t; }).length;
+    P.due = lrn.filter(function (i) {
+      var L = S.learned[i];
+      if (L.d === t || L.l === t) return false;
+      if (P.review) return true;
+      if (L.r >= GAP.length) return false;
+      return diff(t, L.l || L.d) >= GAP[L.r];
+    });
+    var rest = unl.slice(P.newIds.length - P.learnedToday.length);
+    for (var k = 1; k < left; k++) {
+      var dt = add(t, k);
+      if (rest.length && k < ld) {
+        var n = Math.ceil(rest.length / (ld - k));
+        P.sched.push({ d: dt, n: rest.splice(0, n) });
+      } else {
+        P.sched.push({ d: dt, n: [], all: (left - k) <= R });
+      }
+    }
+    P.sched.push({ d: S.exam, exam: true, n: [] });
+    return P;
+  }
+
+  function rowHTML(id, kind) {
+    var L = S.learned[id], btn = '';
+    if (kind === 'new') {
+      var dn = !!L;
+      btn = '<button type="button" class="btn sm ' + (dn ? 'ok' : 'primary') + '" data-pact="learn" data-id="' + id + '">' + (dn ? 'Выучено ✓' : 'Выучил') + '</button>';
+    } else {
+      btn = '<button type="button" class="btn sm primary" data-pact="rev" data-id="' + id + '">Повторил</button>';
+    }
+    return '<div class="prow"><span class="pn">' + id + '</span><span class="pt">' + esc(title(id)) + '</span>' +
+      '<span class="pb"><button type="button" class="btn sm" data-pact="open" data-id="' + id + '">Читать</button><button type="button" class="btn sm" data-pact="study" data-id="' + id + '">Учить</button>' + btn + '</span></div>';
+  }
+  function setupHTML(P) {
+    var t = today(), has = !!S.exam;
+    return '<div class="panel"><h2>' + (has ? 'Новая дата зачёта' : 'Когда зачёт?') + '</h2>' +
+      '<p>Укажите дату. Билеты распределятся по дням, а выученные вернутся на повторение через 1, 3, 7 и 14 дней. Последние дни остаются на повторение всех билетов.</p>' +
+      '<div class="setrow"><input class="date" id="exam" type="date" min="' + add(t, 1) + '" value="' + esc(S.exam) + '" aria-label="Дата зачёта">' +
+      '<button type="button" class="btn primary" data-pact="setdate">' + (has ? 'Пересчитать план' : 'Составить план') + '</button>' +
+      (has ? '<button type="button" class="btn" data-pact="cancel">Отмена</button>' : '') + '</div>' +
+      (hintMsg ? '<div class="hint">' + esc(hintMsg) + '</div>' : '') + '</div>';
+  }
+  function renderPlan() {
+    var P = compute(), h = '';
+    if (!P || editing) { planEl.innerHTML = '<div class="pv">' + setupHTML(P) + '</div>'; return; }
+    var t = P.t;
+    if (P.left <= 0) {
+      planEl.innerHTML = '<div class="pv"><div class="panel"><h2>' + (P.left === 0 ? 'Зачёт сегодня' : 'Зачёт уже прошёл') + '</h2><p>' +
+        (P.left === 0 ? 'Пробегитесь по билетам, которые путаются: режим «Кратко» во вкладке «Все билеты» покажет только главное.' : 'Выберите новую дату, если нужен новый план.') +
+        '</p><div class="setrow"><button type="button" class="btn primary" data-pact="change">Выбрать дату</button></div></div></div>';
+      return;
+    }
+    h += '<div class="pv">';
+    h += '<div class="panel top"><div class="big">' + P.left + '</div><div class="topt"><b>' + plural(P.left, 'день', 'дня', 'дней') + ' до зачёта</b><span>Зачёт: ' + fmt(S.exam) + ', ' + wd(S.exam) + '</span></div>' +
+      '<button type="button" class="btn sm" data-pact="change">Изменить дату</button></div>';
+    var newLeft = P.newIds.filter(function (i) { return !S.learned[i]; }).length;
+    h += '<div class="today"><div class="stat"><b>' + newLeft + '</b><span>' + (P.newIds.length ? 'осталось выучить сегодня из ' + P.newIds.length : 'новых билетов сегодня нет') + '</span></div>' +
+      '<div class="stat"><b>' + P.due.length + '</b><span>' + (P.reviewedToday ? 'повторить, уже повторено ' + P.reviewedToday : 'повторить сегодня') + '</span></div></div>';
+    if (P.review) h += '<p class="hint">Финальные дни: каждый день пройдите все выученные билеты ещё раз.</p>';
+    h += '<div class="panel"><h3>Выучить сегодня</h3>';
+    if (P.newIds.length) h += '<div class="rows">' + P.newIds.map(function (i) { return rowHTML(i, 'new'); }).join('') + '</div>';
+    else h += '<p>' + (P.unlearned ? 'На сегодня новых билетов нет.' : 'Все билеты выучены. Остаются повторения.') + '</p>';
+    h += '</div>';
+    h += '<div class="panel"><h3>Повторить сегодня</h3>';
+    if (P.due.length) h += '<div class="rows">' + P.due.map(function (i) { return rowHTML(i, 'rev'); }).join('') + '</div>';
+    else h += '<p>' + (P.reviewedToday ? 'Повторение на сегодня сделано.' : 'Пока повторять нечего: выученные билеты появятся здесь через день.') + '</p>';
+    h += '</div>';
+    var rows = P.sched.map(function (s) {
+      var lab = s.exam ? 'Зачёт' : (s.n.length ? '' : (s.all ? 'Повторяем все билеты' : 'Повторение по графику'));
+      var cls = s.exam ? ' exam' : '';
+      var cells = s.n.length ? s.n.map(function (i) { return '<button type="button" class="np" data-pact="open" data-id="' + i + '">' + i + '</button>'; }).join('') : '<span>' + lab + '</span>';
+      return '<div class="srow' + cls + '"><div class="sd">' + fmt(s.d) + '<small>' + wd(s.d) + '</small></div><div class="sn">' + (s.n.length ? '<span>Новые: </span>' : '') + cells + '</div></div>';
+    });
+    h += '<div class="panel"><details class="more"' + (rows.length <= 8 ? ' open' : '') + '><summary>Расписание до зачёта (' + rows.length + ' ' + plural(rows.length, 'день', 'дня', 'дней') + ')</summary><div class="sch">' + rows.join('') + '</div></details></div>';
+    h += '</div>';
+    planEl.innerHTML = h;
+  }
+
+  planEl.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-pact]');
+    if (!b) return;
+    var a = b.dataset.pact, id = b.dataset.id;
+    if (a === 'open') showTicket(id);
+    else if (a === 'study') startLearn(id);
+    else if (a === 'learn') { toggleLearned(id); }
+    else if (a === 'rev') { var L = S.learned[id]; if (L) { L.r = (L.r || 0) + 1; L.l = today(); save(); paintAll(); } }
+    else if (a === 'change') { editing = true; hintMsg = ''; renderPlan(); }
+    else if (a === 'cancel') { editing = false; hintMsg = ''; renderPlan(); }
+    else if (a === 'setdate') {
+      var v = document.getElementById('exam').value, t = today();
+      if (!v || diff(v, t) < 1) { hintMsg = 'Выберите дату не раньше завтрашнего дня.'; renderPlan(); return; }
+      S.exam = v; if (!S.start || diff(v, S.start) < 1) S.start = t; else S.start = t;
+      editing = false; hintMsg = ''; save(); paintAll();
+    }
+  });
+
+  /* ---- билеты ---- */
+  function toggleLearned(id) {
+    if (S.learned[id]) delete S.learned[id]; else S.learned[id] = { d: today(), r: 0, l: '' };
+    save(); paintAll();
+  }
+  function paintCards() {
+    var n = 0;
+    cards.forEach(function (c) {
+      var d = !!S.learned[c.dataset.id];
+      c.classList.toggle('done', d);
+      if (d) n++;
+      c.querySelector('[data-act="done"]').textContent = d ? 'Выучено ✓' : 'Отметить выученным';
+    });
+    document.getElementById('pt').textContent = n + ' из ' + cards.length;
+    document.getElementById('pf').style.width = (n / cards.length * 100) + '%';
+    document.getElementById('pb').setAttribute('aria-valuenow', n);
+  }
+  function apply() {
+    var term = q.value.trim().toLowerCase(), shown = 0;
+    cards.forEach(function (c) {
+      var d = !!S.learned[c.dataset.id];
+      var ok = (filter === 'all' || (filter === 'done' && d) || (filter === 'todo' && !d)) &&
+        (!term || c.textContent.toLowerCase().indexOf(term) !== -1);
+      c.hidden = !ok;
+      if (ok) shown++;
+    });
+    cnt.textContent = shown === cards.length ? 'Всего билетов: ' + shown : 'Найдено: ' + shown + ' из ' + cards.length;
+    empty.classList.toggle('on', shown === 0);
+  }
+  function paintAll() { var y = window.scrollY; paintCards(); apply(); renderPlan(); renderLearn(); window.scrollTo({ top: y, behavior: 'instant' }); }
+
+  list.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-act]');
+    if (!b) return;
+    var c = b.closest('.card'), id = c.dataset.id, a = b.dataset.act;
+    if (a === 'done') toggleLearned(id);
+    if (a === 'reveal') c.classList.add('shown');
+    if (a === 'close') { c.open = false; c.scrollIntoView({ block: 'nearest' }); }
+    if (a === 'plan') { setView('plan'); }
+    if (a === 'learn') startLearn(id);
+  });
+  q.addEventListener('input', apply);
+  Array.prototype.forEach.call(document.querySelectorAll('[data-f]'), function (b) {
+    b.addEventListener('click', function () {
+      filter = b.dataset.f;
+      Array.prototype.forEach.call(document.querySelectorAll('[data-f]'), function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      apply();
+    });
+  });
+  function toggleBtn(id, cls) {
+    var b = document.getElementById(id);
+    b.addEventListener('click', function () {
+      var on = b.getAttribute('aria-pressed') !== 'true';
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      document.body.classList.toggle(cls, on);
+      if (cls === 'selftest') cards.forEach(function (c) { c.classList.remove('shown'); });
+    });
+  }
+  toggleBtn('st', 'selftest');
+  toggleBtn('br', 'brief');
+  document.getElementById('col').addEventListener('click', function () { cards.forEach(function (c) { c.open = false; }); });
+  document.getElementById('rnd').addEventListener('click', function () {
+    var pool = cards.filter(function (c) { return !c.hidden && !S.learned[c.dataset.id]; });
+    if (!pool.length) pool = cards.filter(function (c) { return !c.hidden; });
+    if (!pool.length) return;
+    var c = pool[Math.floor(Math.random() * pool.length)];
+    cards.forEach(function (x) { x.open = false; });
+    c.open = true; c.classList.remove('shown');
+    c.scrollIntoView({ block: 'start', behavior: 'smooth' });
+  });
+
+  var SK = {"1": ["Мировоззрение: взгляды, оценки, место в мире", "Структура: миропонимание, мировосприятие, отношение, программа действий", "Типы: миф → религия → философия", "Миф: образы, синкретизм, «золотой век»", "Религия: вера, культ, трансцендентное", "Философия: понятия, критика"], "2": ["«Любовь к мудрости» (Пифагор)", "Предмет: отношение «мир — человек»", "Отношения: онтологические, гносеологические, аксиологические, преобразовательные", "Вопросы, на которые наука не отвечает", "Рассел: «ничья земля»"], "3": ["Претензия на предельные основания", "Онтология, гносеология, этика, логика, эстетика, аксиология", "Антропология, соц. философия, философия истории", "Частные: науки, техники, политики, культуры, религии, права", "Разделы = виды отношений «мир — человек»"], "4": ["Функции — воздействие на общество и личность", "Гносеологическая, методологическая, мировоззренческая", "Аксиологическая, критическая", "Юридические: герменевтическая, воспитательная, прогностическая"], "5": ["Упанишады, «осевое время»", "Атман = Брахман", "Сансара, карма, мокша", "Школы: ортодоксальные (Веды) и неортодоксальные (буддизм, джайнизм, чарвака)", "Будда: страдание → желания → восьмеричный путь → нирвана"], "6": ["Мыслители на госслужбе", "Конфуцианство: жэнь, ли, благородный муж", "Даосизм: дао, увэй", "Моизм: всеобщая любовь", "Легизм: закон и наказание"], "7": ["VII–VI вв. до н. э., полисы", "Предпосылки: свободные люди, полис, торговые пути, язык, рабство", "Периоды: архаика, классика, поздняя античность", "Архэ: Фалес — вода, Анаксимандр — апейрон, Анаксимен — воздух", "Гераклит — огонь, Парменид — бытие, пифагорейцы — число, Демокрит — атомы", "От мифа к логосу"], "8": ["Софисты: платные учителя, польза, Протагор — релятивизм", "Сократ против релятивизма: истина есть", "Метод: майевтика, ирония", "Добродетель есть знание", "Осуждён", "Поворот от природы к человеку"], "9": ["Объективный идеализм, Академия", "Мир идей и мир вещей (тени), высшая идея — Благо, миф о пещере", "Душа: колесница, три начала, бессмертие", "Познание — припоминание", "Государство: философы, воины, производители; нет частной собственности"], "10": ["Ученик Платона, Ликей", "Критика: идея — в самой вещи", "Материя (потенция) + форма (акт); 4 причины; 10 категорий", "Логика, силлогистика", "Человек — социальное животное; 3 правильные и 3 неправильные формы; средний класс"], "11": ["Теоцентризм: творение и откровение", "Апологетика", "Патристика: Августин — два града, креационизм, время в душе", "Схоластика: Фома Аквинский, вера и разум не противоречат", "Универсалии: реализм vs номинализм"], "12": ["Антропоцентризм, возврат к Античности", "Гуманистический: Данте, Петрарка, Валла", "Неоплатонический: Кузанский, Пико", "Натурфилософский: Бруно, Коперник, Галилей", "Пантеизм", "Утопии: Мор, Кампанелла, Бэкон"], "13": ["Задача — метод достоверного знания", "Эмпиризм: Бэкон — идолы, индукция, путь пчелы; Гоббс, Локк, Беркли, Юм", "Рационализм: Декарт — дуализм, Спиноза — монизм, Лейбниц — плюрализм", "Механическая картина мира"], "14": ["Гоббс: война всех против всех → договор → Левиафан", "Локк: свобода и равенство → договор → жизнь, свобода, собственность", "Право расторгнуть договор", "Разделение властей", "Влияние: Франция, США"], "15": ["Разум, критика догм, прогресс; деизм и материализм", "Вольтер — деист", "Монтескьё — дух законов, климат", "Руссо — неравенство, договор", "Дидро — «Энциклопедия»", "Гольбах, Гельвеций — материализм"], "16": ["Кант: коперниканский переворот, вещь-в-себе, чувственность → рассудок → разум, категорический императив", "Фихте: «Я» и не-Я", "Гегель: абсолютная идея, диалектика (тезис — антитезис — синтез), три закона", "Право: абстрактное право → мораль → нравственность"], "17": ["Особенности: антропоцентризм, соборность, религиозность, литература", "Славянофилы vs западники", "Фёдоров — общее дело", "Соловьёв — всеединство, София, богочеловечество", "Флоренский, Лосев", "Бердяев — свобода", "Ильин — правосознание"], "18": ["Отдельного раздела нет (Лосский)", "Фёдоров: победить смерть, воскресить предков", "Циолковский — освоение космоса", "Вернадский — биосфера, ноосфера", "Чижевский — космос и жизнь"], "19": ["Античность: Парменид, Гераклит, Демокрит, Платон, Аристотель", "Средневековье: творение", "Новое время: субстанция (Спиноза, Декарт, Лейбниц), материализм vs идеализм", "Современность: Гартман — четыре слоя, модальный анализ"], "20": ["Не вещи, а параметры", "Субстантивизм (Ньютон)", "Реляционизм (Лейбниц, диамат)", "Субъективизм (Юм, Кант, Мах)", "Августин: время в душе", "Миф, христианство (линейно), буддизм (циклично)"], "21": ["Картина мира — знания о мире в образах", "Отвечает: происхождение, место человека, добро и зло", "Даёт ориентиры: место, цели, ценности", "Смена: миф → религия → философия (+ наука)", "Категориальная сетка"], "22": ["Религиозная: Бог, вера, культ, теология", "Философская: понятия, критика, материализм/идеализм", "Научная: опыт и доказательство; виды — натурфилософская, классическая, неклассическая, постнеклассическая", "Наука — «как», философия и религия — «зачем»"], "23": ["Оптимизм, агностицизм, скептицизм", "Парменид, Гераклит, Демокрит", "Софисты — относительность; Сократ — диалог", "Платон — припоминание идей", "Аристотель — общее в вещах, логика", "Античные скептики"], "24": ["Мир — объект, человек — субъект", "Объективное / субъективное", "Кант: формы познания, вещь-в-себе", "Рефлексия", "Восток: противопоставление — иллюзия", "Ценностное отношение"], "25": ["Гносеология: цели, средства, способы", "Познание — мысль в действии, начало в практике", "Знание = убеждение + обоснование + истина", "Знание ≠ информация", "От чувств к теории; Гегель — процесс"], "26": ["Чувственное (ощущение, восприятие, представление) и рациональное (понятие, суждение, умозаключение)", "Научное: эмпирический и теоретический уровни", "Типы: обыденное, научное, религиозное, философское", "Виды мышления"], "27": ["Обыденное: польза, правдоподобие, традиция", "Научное: два уровня, абстракции, законы, доказательность, прогноз", "Религиозное: вера, откровение, культ", "Философское: понятия, предельные вопросы, критичность, личностность"], "28": ["Истина — цель познания", "Классическая: соответствие реальности", "Релятивизм, скептицизм", "Критерии: очевидность, обоснованность, согласие с разумом (+ практика)", "Концепции: корреспондентная, когерентная, прагматическая, конвенциональная, консенсусная"], "29": ["Метод и методология", "Негативизм vs эйфория", "Эмпирика: наблюдение, измерение, эксперимент", "Бэкон: индукция, путь пчелы", "Анализ, синтез", "Результат: факты, обобщения, законы"], "30": ["Ненаблюдаемое: гипотезы, теории, модели", "Идеализация и абстрагирование", "Аксиоматический метод", "Дедукция (Декарт)", "Трансцендентальный метод Канта", "Диалектика Гегеля", "Системный подход"], "31": ["Общество — система отношений, норм, институтов; Спенсер — организм", "Субъективистский (Вебер) vs объективистский", "Идеальный vs материальный", "Детерминизмы: географический, экономический (Маркс)", "Платон, Аристотель, Августин, Гоббс, Руссо"], "32": ["Прогресс — от низшего к высшему; идея Просвещения", "Критерии: Спенсер, Маркс, Дюркгейм, Кант, Конт, Михайловский, Бердяев", "Линейный: 5 формаций", "Циклический: Вико, Леонтьев", "Гегель vs Шпенглер", "Противоречивость (Руссо)"], "33": ["Ценность, аксиология", "Мораль: добро и зло, совесть", "Право: нормы, государство, принуждение", "Религия: вера, культ", "Искусство: образ", "Различие — способ воздействия"], "34": ["Справедливость: категория морали, изменчива, не равна праву", "Гарантии: разделение властей, верховенство права", "Свобода относительна, не равна произволу", "Кант — автономия воли; Ильин — опасности", "Универсальные принципы права"], "35": ["Две крайности: биологизаторство и социологизаторство", "Верно: биосоциальное существо", "Деятельность: труд, сознание, речь", "Природное: общение, взаимопомощь (Дарвин, Кропоткин)", "Надприродное: сознание, культура", "Преступность — социальная среда"], "36": ["Сущность: Аристотель, Платон, Пико, Сартр", "Личность: Леонтьев, Бахтин, Бердяев; отчуждение", "Смысл жизни: человек — цель развития; ориентиры", "Версии: Соловьёв, Фёдоров, Сартр"], "37": ["Древность: Сократ; стоики, Спиноза, Гегель — познанная необходимость", "Средневековье: подчинение Богу", "Возрождение: Пико", "Новое время: Локк, Руссо; Гольбах — фатализм", "Кант, Фихте", "Достоевский, Бердяев, Ильин", "Сартр, Фромм"], "38": ["Две стороны одного явления", "Ответственность — критерий меры свободы", "Без неё — эгоизм", "Социальная роль делает субъектом", "Нравственная основа; правовая вторична", "Самоограничение — правовая культура", "Достоевский, Ильин"], "39": ["Онтология права: что, как, откуда", "Происхождение: из социальной жизни; источники", "Существование: нормы, институты, правосознание", "Правопонимание: естественное, позитивное, социологическое, историческая школа, Петражицкий", "Радбрух", "Субъект права"], "40": ["Гносеология права: условия познания права", "Уровни: эмпирико-исторический и теоретический", "Методология", "Герменевтика: 5 способов толкования", "Субъект: правосознание", "Категории философии в юрнауках"]};
+  /* ---- кратко ---- */
+  cards.forEach(function (c) {
+    var ai = c.querySelector('.answer-in'), seen = {}, chips = [], pts = [];
+    Array.prototype.forEach.call(ai.querySelectorAll('strong'), function (s) {
+      var x = s.textContent.trim();
+      if (x && !seen[x] && chips.length < 14) { seen[x] = 1; chips.push(x); }
+    });
+    Array.prototype.forEach.call(ai.querySelectorAll('p, li'), function (n) {
+      if (pts.length >= 10) return;
+      var t = n.textContent.replace(/\s+/g, ' ').trim();
+      var m = t.match(/^(.{20,}?[.!?])(\s|$)/);
+      var s = m ? m[1] : t;
+      if (s.length > 160) s = s.slice(0, 160).replace(/\s+\S*$/, '') + '…';
+      pts.push(s);
+    });
+    var SKL = SK[c.dataset.id]; if (SKL) pts = SKL;
+    var k = document.createElement('div');
+    k.className = 'keys';
+    k.innerHTML = (chips.length ? '<div><h4>Ключевые слова</h4><div class="kc">' + chips.map(function (x) { return '<span>' + esc(x) + '</span>'; }).join('') + '</div></div>' : '') +
+      '<div><h4>Скелет ответа</h4><ol>' + pts.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ol></div>';
+    ai.parentNode.insertBefore(k, ai);
+    if (SKL) ai.insertAdjacentHTML('afterbegin', '<div class="skel"><h4>Скелет ответа</h4><ol>' + SKL.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ol></div>');
+  });
+
+  /* ---- учить ---- */
+  var learnEl = document.getElementById('learn-view'), LS = { id: '', step: 0, i: 0 };
+  var STEPS = ['Скелет', 'Читаем', 'Слова', 'Вспомни'];
+  cards.forEach(function (c) {
+    var bt = document.createElement('button');
+    bt.type = 'button'; bt.className = 'btn primary'; bt.dataset.act = 'learn'; bt.textContent = 'Учить';
+    var a = c.querySelector('.actions'); a.insertBefore(bt, a.firstChild);
+  });
+  function chunks(id) {
+    var out = [], intro = '';
+    Array.prototype.forEach.call(byId[id].querySelector('.answer-in').children, function (n) {
+      if (n.classList.contains('skel')) return;
+      if (n.tagName === 'P') { out.push({ h: n.innerHTML, n: 0, t: '' }); intro = n.textContent.trim(); }
+      else Array.prototype.forEach.call(n.children, function (li, k) {
+        out.push({ h: li.innerHTML, n: n.tagName === 'OL' ? k + 1 : 0, t: (/:$/.test(intro) && intro.length < 90) ? intro : '' });
+      });
+    });
+    return out;
+  }
+  function clozeHTML(id) {
+    var el = byId[id].querySelector('.answer-in').cloneNode(true), sk = el.querySelector('.skel');
+    if (sk) sk.remove();
+    var st = el.querySelectorAll('strong');
+    Array.prototype.forEach.call(st, function (x) {
+      var b = document.createElement('span'); b.className = 'blank'; b.dataset.l = 'blank'; b.textContent = x.textContent; x.replaceWith(b);
+    });
+    if (st.length < 4) {
+      var w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), nodes = [], k = 0, t;
+      while ((t = w.nextNode())) nodes.push(t);
+      nodes.forEach(function (n) {
+        if (n.parentNode.classList && n.parentNode.classList.contains('blank')) return;
+        var parts = n.nodeValue.split(/([А-Яа-яЁё-]{8,})/), f = document.createDocumentFragment();
+        parts.forEach(function (x, j) {
+          if (j % 2 && (k++ % 3 === 1)) { var b = document.createElement('span'); b.className = 'blank'; b.dataset.l = 'blank'; b.textContent = x; f.appendChild(b); }
+          else f.appendChild(document.createTextNode(x));
+        });
+        n.replaceWith(f);
+      });
+    }
+    return el.innerHTML;
+  }
+  function nav(back, next, nextTxt) {
+    return '<div class="setrow lnav">' + (back || '') + '<button type="button" class="btn primary" ' + next + '>' + nextTxt + '</button></div>';
+  }
+  function renderLearn() {
+    var id = LS.id, h = '', sk;
+    if (!id) {
+      var nx = ids.filter(function (i) { return !S.learned[i]; })[0];
+      learnEl.innerHTML = '<div class="pv"><div class="panel"><h2>Что учим?</h2><p>Каждый билет учится за 4 шага: скелет, чтение по частям, слова-пропуски и пересказ по памяти.</p>' +
+        (nx ? '<div class="setrow"><button type="button" class="btn primary" data-l="open" data-id="' + nx + '">Следующий невыученный: № ' + nx + '</button></div>' : '') +
+        '<div class="sn">' + ids.map(function (i) { return '<button type="button" class="np' + (S.learned[i] ? ' dn' : '') + '" data-l="open" data-id="' + i + '">' + i + '</button>'; }).join('') + '</div></div></div>';
+      return;
+    }
+    sk = byId[id].querySelectorAll('.skel li');
+    h = '<div class="pv"><div class="panel"><h2>№ ' + id + '. ' + esc(title(id)) + '</h2><div class="stp">' +
+      STEPS.map(function (x, k) { return '<button type="button" class="chip" data-l="go" data-s="' + k + '" data-i="0" aria-pressed="' + (LS.step === k) + '">' + (k + 1) + '. ' + x + '</button>'; }).join('') +
+      '</div></div>';
+    if (LS.step === 0) {
+      h += '<div class="panel"><h3>Шаг 1. Скелет ответа</h3><ol class="lsk">' + Array.prototype.map.call(sk, function (x) { return '<li>' + esc(x.textContent) + '</li>'; }).join('') +
+        '</ol><p>Прочитай цепочку два раза вслух. По ней ты будешь рассказывать билет.</p>' + nav('', 'data-l="go" data-s="1" data-i="0"', 'Читать по частям') + '</div>';
+    } else if (LS.step === 1) {
+      var cs = chunks(id), c = cs[LS.i], last = LS.i >= cs.length - 1;
+      h += '<div class="panel"><h3>Шаг 2. Читаем по частям</h3><div class="lin">Часть ' + (LS.i + 1) + ' из ' + cs.length + '</div><div class="bar" style="background:rgba(153,1,0,.14)"><i style="width:' + ((LS.i + 1) / cs.length * 100) + '%;background:var(--crimson)"></i></div>' +
+        (c.t ? '<div class="lin">' + c.t + '</div>' : '') + '<div class="lc">' + (c.n ? c.n + '. ' : '') + c.h + '</div>' +
+        nav(LS.i ? '<button type="button" class="btn" data-l="go" data-s="1" data-i="' + (LS.i - 1) + '">Назад</button>' : '', last ? 'data-l="go" data-s="2" data-i="0"' : 'data-l="go" data-s="1" data-i="' + (LS.i + 1) + '"', last ? 'К словам-пропускам' : 'Дальше') + '</div>';
+    } else if (LS.step === 2) {
+      h += '<div class="panel"><h3>Шаг 3. Вставь слова</h3><p>Закрашенные слова главные. Сначала вспомни слово, потом нажми на него.</p><div class="cl">' + clozeHTML(id) + '</div>' +
+        '<div class="setrow"><button type="button" class="btn sm" data-l="all">Открыть / скрыть все</button></div>' +
+        nav('<button type="button" class="btn" data-l="go" data-s="1" data-i="0">Перечитать</button>', 'data-l="go" data-s="3" data-i="0"', 'Пересказать по памяти') + '</div>';
+    } else if (LS.step === 3) {
+      h += '<div class="panel"><h3>Шаг 4. Расскажи по скелету</h3><p>Рассказывай вслух. Каждый пункт сначала проговори, затем нажми, чтобы проверить себя.</p>' +
+        Array.prototype.map.call(sk, function (x, k) { return '<div class="rp" data-l="rev"><span class="pn">' + (k + 1) + '</span><span class="tx">' + esc(x.textContent) + '</span></div>'; }).join('') +
+        nav('<button type="button" class="btn" data-l="go" data-s="1" data-i="0">Ещё раз с чтения</button>', 'data-l="go" data-s="4" data-i="0"', 'Помню весь билет') + '</div>';
+    } else {
+      var d = !!S.learned[id];
+      h += '<div class="panel"><h2>Билет разобран</h2><p>' + (d ? 'Билет отмечен выученным. Он вернётся на повторение по плану.' : 'Отметь билет выученным, и он попадёт в план повторений.') + '</p><div class="setrow">' +
+        '<button type="button" class="btn ' + (d ? 'ok' : 'primary') + '" data-l="mark">' + (d ? 'Выучено ✓' : 'Отметить выученным') + '</button>' +
+        '<button type="button" class="btn" data-l="nextT">Следующий билет</button><button type="button" class="btn" data-l="pick">Другой билет</button></div></div>';
+    }
+    learnEl.innerHTML = h + '</div>';
+  }
+  function startLearn(id) { LS = { id: id, step: 0, i: 0 }; setView('learn'); }
+  learnEl.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-l]');
+    if (!b) return;
+    var a = b.dataset.l;
+    if (a === 'blank') { b.classList.toggle('on'); return; }
+    if (a === 'rev') { b.classList.toggle('on'); return; }
+    if (a === 'all') {
+      var bl = learnEl.querySelectorAll('.blank'), off = learnEl.querySelectorAll('.blank:not(.on)').length > 0;
+      Array.prototype.forEach.call(bl, function (x) { x.classList.toggle('on', off); });
+      return;
+    }
+    if (a === 'open') LS = { id: b.dataset.id, step: 0, i: 0 };
+    else if (a === 'go') LS.step = +b.dataset.s, LS.i = +b.dataset.i;
+    else if (a === 'mark') { toggleLearned(LS.id); return; }
+    else if (a === 'pick') LS = { id: '', step: 0, i: 0 };
+    else if (a === 'nextT') {
+      var k = ids.indexOf(LS.id), nx = ids.slice(k + 1).concat(ids.slice(0, k)).filter(function (i) { return !S.learned[i]; })[0];
+      LS = { id: nx || ids[(k + 1) % ids.length], step: 0, i: 0 };
+    }
+    renderLearn();
+    if (a === 'go') { var pn = learnEl.querySelectorAll('.panel')[1]; if (pn) pn.scrollIntoView({ block: 'start' }); } else window.scrollTo(0, 0);
+  });
+
+  /* ---- вкладки ---- */
+  function setView(v) {
+    planEl.hidden = v !== 'plan';
+    allEl.hidden = v !== 'all';
+    learnEl.hidden = v !== 'learn';
+    if (v === 'learn') renderLearn();
+    Array.prototype.forEach.call(document.querySelectorAll('[data-view]'), function (b) { b.setAttribute('aria-pressed', b.dataset.view === v ? 'true' : 'false'); });
+    try { localStorage.setItem('phil-view', v); } catch (e) {}
+    var changed = setView.cur !== v; setView.cur = v;
+    if (changed) window.scrollTo(0, 0);
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('[data-view]'), function (b) {
+    b.addEventListener('click', function () { setView(b.dataset.view); });
+  });
+  function showTicket(id) {
+    filter = 'all'; q.value = '';
+    Array.prototype.forEach.call(document.querySelectorAll('[data-f]'), function (x) { x.setAttribute('aria-pressed', x.dataset.f === 'all' ? 'true' : 'false'); });
+    apply();
+    setView('all');
+    cards.forEach(function (x) { x.open = false; });
+    var c = byId[id]; c.open = true; c.classList.remove('shown');
+    setTimeout(function () { c.scrollIntoView({ block: 'start' }); }, 30);
+  }
+
+  var v0 = 'plan';
+  try { v0 = localStorage.getItem('phil-view') || 'plan'; } catch (e) {}
+  paintAll();
+  setView(v0 === 'all' ? 'all' : 'plan');
+})();
+</script>
+
+</body></html>
